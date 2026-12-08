@@ -212,7 +212,7 @@
             <h3>Built around the decisive engineering trade-off</h3>
             <p>Every project review traces an asset back to its primary physical constraint, identifies exact joint-venture mandates, and cites public primary records.</p>
           </div>
-          <div><a class="dark-btn" href="#/about">About Span Review ${icon('arrow')}</a></div>
+          <div><a class="dark-btn" href="#/about">About Brickscore ${icon('arrow')}</a></div>
         </div>
       </section>`;
   }
@@ -465,7 +465,7 @@
   }
 
   function about() {
-    return lead('About Span Review', 'How we evaluate megaprojects', 'Our editorial framework pairs physical engineering analysis with transparent company attribution and dated primary records.')
+    return lead('About Brickscore', 'How we evaluate megaprojects', 'Our editorial framework pairs physical engineering analysis with transparent company attribution and dated primary records.')
       + `<div class="about-grid">
         <article class="about-card">
           <p class="eyebrow"><i></i>01 · Physics &amp; site constraints</p>
@@ -511,11 +511,11 @@
     else {
       title = 'Page not found';
       tab = '';
-      html = lead('Span Review', 'Route not found', 'That address does not match an active project, company profile, or news story.') + '<a class="dark-btn" href="#/">Back to Home</a>';
+      html = lead('Brickscore', 'Route not found', 'That address does not match an active project, company profile, or news story.') + '<a class="dark-btn" href="#/">Back to Home</a>';
     }
     main.innerHTML = html;
     if (!isHome) readerReviews.load();
-    document.title = isHome ? 'Span Review — Global Infrastructure & Engineering Intelligence' : title + ' | Span Review';
+    document.title = isHome ? 'Brickscore — Global Infrastructure & Engineering Intelligence' : title + ' | Brickscore';
     document.querySelectorAll('[data-nav]').forEach(a => {
       if (a.dataset.nav === tab) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');

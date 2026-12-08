@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b1426">
-<title>Span Review — Global Infrastructure &amp; Engineering Intelligence</title>
-<meta name="description" content="Engineering decisions, contractor delivery roles, and verified reader reviews across six landmark infrastructure projects around the world.">
+<meta name="theme-color" content="#0c2021">
+<title>Brickscore — Global Infrastructure &amp; Engineering Intelligence</title>
+<meta name="description" content="Engineering decisions, contractor delivery roles, and verified community reviews across landmark infrastructure projects around the world.">
 <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,9 +17,9 @@
   --u:min(calc(100vw/1600),calc(100vh/900));
   --dip:0;
   --p0:1;--p1:0;--p2:0;
-  --ink-hero:#fff;
-  --nav-hero:#eef1f6;
-  --soft-hero:#dfe5ee;
+  --ink-hero:#f6e8d0;
+  --nav-hero:#f6e8d0;
+  --soft-hero:#eedfc4;
 }
 body.is-home{
   display:flex;
@@ -50,17 +50,17 @@ body.is-home.past-hero .sitehead{
 body.is-home #main{scroll-margin-top:84px;padding-top:8px}
 body:not(.is-home) #hero-home{display:none}
 
-.hero{position:relative;height:100svh;min-height:520px;padding:0;overflow:hidden;isolation:isolate;background:#0b1426}
+.hero{position:relative;height:100svh;min-height:520px;padding:0;overflow:hidden;isolation:isolate;background:#0c2021}
 .hero *{box-sizing:border-box}
 .hero h1,.hero p{margin:0}
 .hero button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero .layer,.hero .layer img{position:absolute;inset:0;width:100%;height:100%}
 .hero .layer img{display:block;object-fit:cover;object-position:50% 60%}
-.hero .sky img{filter:blur(calc(7*var(--u))) brightness(.48) saturate(1.12);transform:scale(1.06);transition:opacity .45s ease}
+.hero .sky img{filter:blur(calc(7*var(--u))) brightness(.46) saturate(1.1);transform:scale(1.06);transition:opacity .45s ease}
 .hero #sky0{opacity:var(--p0)}.hero #sky1{opacity:var(--p1)}.hero #sky2{opacity:var(--p2)}
 .hero .sky-night-wash{
   position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(11,20,38,.72) 0%,rgba(11,20,38,.36) 46%,rgba(11,20,38,.56) 100%);
+  background:linear-gradient(180deg,rgba(12,32,33,.78) 0%,rgba(12,32,33,.34) 46%,rgba(12,32,33,.66) 100%);
 }
 .hero .home{will-change:transform;transform:translate3d(0,var(--sink,0px),0)}
 .hero .home .set{
@@ -76,27 +76,28 @@ body:not(.is-home) #hero-home{display:none}
 .hero .ui{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;pointer-events:none}
 .hero .ui a,.hero .ui button{pointer-events:auto}
 .hero .bar{width:100%;display:flex;align-items:center;padding:calc(22*var(--u)) calc(38*var(--u)) 0;color:var(--nav-hero)}
-.hero .logo{display:flex;align-items:center;gap:calc(10*var(--u));font-size:calc(24*var(--u));font-weight:600;letter-spacing:-.025em;color:var(--ink-hero);flex:1 1 0;white-space:nowrap}
-.hero .logo svg{width:calc(36*var(--u));height:calc(36*var(--u));flex:none}
+.hero .logo{display:flex;align-items:center;gap:calc(10*var(--u));font-size:calc(24*var(--u));font-weight:700;letter-spacing:-.028em;color:#fff;flex:1 1 0;white-space:nowrap}
+.hero .logo span em{font-style:normal;color:#6ba9a7}
+.hero .logo svg{width:calc(38*var(--u));height:calc(38*var(--u));flex:none}
 .hero .links{display:flex;gap:calc(32*var(--u));list-style:none;margin:0;padding:0;font-size:calc(16*var(--u));font-weight:500;opacity:calc(1 - var(--dip)*.82);white-space:nowrap}
-.hero .links a:hover,.hero .side>a:first-child:hover{opacity:.75}
+.hero .links a:hover,.hero .side>a:first-child:hover{color:#6ba9a7}
 .hero .side{flex:1 1 0;display:flex;align-items:center;justify-content:flex-end;gap:calc(28*var(--u));font-size:calc(16*var(--u));font-weight:500;white-space:nowrap}
 .hero .side>a:first-child{opacity:calc(1 - var(--dip)*.82)}
-.hero .cta{display:inline-flex;align-items:center;height:calc(46*var(--u));padding:0 calc(26*var(--u));border-radius:99px;
-  background:#fff;color:#0d1117;opacity:calc(1 - var(--dip)*.62);transition:transform .25s}
-.hero .cta:hover{transform:translateY(-1px)}
-.hero h1{margin-top:calc(58*var(--u));text-align:center;font-family:"Instrument Sans",Barlow,system-ui,sans-serif;font-size:calc(64*var(--u));line-height:1.09;font-weight:500;letter-spacing:-.022em;color:var(--ink-hero)}
+.hero .cta{display:inline-flex;align-items:center;height:calc(46*var(--u));padding:0 calc(26*var(--u));border-radius:99px;font-weight:600;
+  background:#f6e8d0;color:#0c2021;opacity:calc(1 - var(--dip)*.62);box-shadow:0 8px 24px rgba(12,32,33,.28);transition:transform .25s,background .2s}
+.hero .cta:hover{transform:translateY(-1px);background:#6ba9a7;color:#081718}
+.hero h1{margin-top:calc(58*var(--u));text-align:center;font-family:"Instrument Sans",Barlow,system-ui,sans-serif;font-size:calc(64*var(--u));line-height:1.09;font-weight:500;letter-spacing:-.022em;color:#ffffff}
 .hero h1 span{display:block}
 .hero h1 .l1,.hero h1 .y{opacity:calc(1 - var(--dip)*.8)}
-.hero h1 i{font-style:normal;color:rgba(255,255,255,.78)}
-.hero h1 .y{display:inline}
+.hero h1 i{font-style:normal;color:#6ba9a7}
+.hero h1 .y{display:inline;color:#f6e8d0}
 .hero .dock{margin-top:auto;padding-bottom:calc(36*var(--u));display:flex;flex-direction:column;align-items:center}
 .hero .toggle{position:relative;display:grid;grid-template-columns:repeat(3,1fr);width:min(calc(820*var(--u)),calc(100vw - 32px));height:calc(86*var(--u));padding:calc(3*var(--u));gap:calc(3*var(--u));border-radius:calc(16*var(--u));overflow:hidden;
-  background:rgba(120,132,140,.34);border:1px solid rgba(255,255,255,.24);-webkit-backdrop-filter:blur(calc(14*var(--u)));backdrop-filter:blur(calc(14*var(--u)))}
-.hero .toggle button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(3*var(--u));padding:0 calc(10*var(--u));border-radius:calc(13*var(--u));color:#fff;overflow:hidden}
-.hero .toggle button:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(160deg,#f7f8dc,#e2ee9f 90%);box-shadow:inset 0 0 calc(18*var(--u)) rgba(255,255,255,.65);opacity:var(--on);transition:opacity .38s cubic-bezier(.22,1,.36,1)}
-.hero .toggle button:after{content:"";position:absolute;left:calc(16*var(--u));right:calc(16*var(--u));bottom:calc(6*var(--u));height:2px;border-radius:99px;background:#1c2316;opacity:calc(var(--on) * .32);transform-origin:left center;transform:scaleX(calc(var(--on) * var(--prog, 0)));pointer-events:none}
-.hero .toggle b,.hero .toggle small{position:relative;color:color-mix(in srgb,#1c2316 calc(var(--on)*100%),#fff);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;transition:color .28s ease}
+  background:rgba(12,32,33,.56);border:1px solid rgba(107,169,167,.38);-webkit-backdrop-filter:blur(calc(16*var(--u)));backdrop-filter:blur(calc(16*var(--u)))}
+.hero .toggle button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(3*var(--u));padding:0 calc(10*var(--u));border-radius:calc(13*var(--u));color:#f6e8d0;overflow:hidden}
+.hero .toggle button:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(155deg,#fffaf0 0%,#f6e8d0 88%);box-shadow:inset 0 0 calc(18*var(--u)) rgba(255,255,255,.65);opacity:var(--on);transition:opacity .38s cubic-bezier(.22,1,.36,1)}
+.hero .toggle button:after{content:"";position:absolute;left:calc(16*var(--u));right:calc(16*var(--u));bottom:calc(6*var(--u));height:2px;border-radius:99px;background:#3a7371;opacity:calc(var(--on) * .72);transform-origin:left center;transform:scaleX(calc(var(--on) * var(--prog, 0)));pointer-events:none}
+.hero .toggle b,.hero .toggle small{position:relative;color:color-mix(in srgb,#0c2021 calc(var(--on)*100%),#f6e8d0);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;transition:color .28s ease}
 .hero .toggle b{font-size:calc(18.5*var(--u));font-weight:500;letter-spacing:-.012em}
 .hero .toggle small{font-size:calc(14*var(--u));opacity:.78}
 .hero .toggle button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
@@ -156,16 +157,26 @@ body:not(.is-home) #hero-home{display:none}
   <canvas id="fog" aria-hidden="true"></canvas>
   <div class="ui">
     <header class="bar">
-      <a class="logo" href="#/" aria-label="Span Review">
-        <svg viewBox="0 0 40 40" aria-hidden="true">
-          <g fill="#d8ee8e">
-            <path d="M5 30L15 9h5L10 30H5z"/>
-            <path d="M14 30L24 9h5L19 30h-5z" opacity=".88"/>
-            <path d="M23 30L31 13l5 8.5L31 30h-8z" opacity=".68"/>
-            <rect x="5" y="32" width="30" height="3" rx="1.5"/>
-          </g>
+      <a class="logo" href="#/" aria-label="Brickscore">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <defs>
+            <linearGradient id="hb-teal" x1="6" y1="6" x2="40" y2="42" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#9BE2E0"/>
+              <stop offset="0.55" stop-color="#6BA9A7"/>
+              <stop offset="1" stop-color="#2E6B69"/>
+            </linearGradient>
+            <linearGradient id="hb-bars" x1="12" y1="18" x2="28" y2="39" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#FFFFFF"/>
+              <stop offset="1" stop-color="#F6E8D0"/>
+            </linearGradient>
+          </defs>
+          <path d="M9.5 36.5v-5.5l4.8-2.6v8.1H9.5z" fill="url(#hb-bars)"/>
+          <path d="M16.2 35.5v-9.5l4.8-2.6v12.1h-4.8z" fill="url(#hb-bars)"/>
+          <path d="M22.9 33.8V19.6l4.8-2.6v14.8l-4.8 2z" fill="url(#hb-bars)"/>
+          <path d="M8.5 7.5L26 12.2 8.5 22.8V7.5z" fill="#235755"/>
+          <path d="M8.5 7.5c6.5 0 18.2.9 23.6 3.1 4.4 1.8 6.4 5.2 5.6 9-.6 3-3.1 5.1-6.5 6.1 4.6 1.2 7.8 4.4 7.8 8.9 0 5.4-4.7 8.4-12.5 8.4H8.5c7.2-1.8 18-6 20.5-10.2 1.2-2.1-.1-4.8-4.5-6.6 5.2-1.4 7.4-4.1 6.7-7.1-.9-3.9-10.4-6.9-22.7-11.6z" fill="url(#hb-teal)"/>
         </svg>
-        Span Review
+        <span>Brick<em>score</em></span>
       </a>
       <ul class="links">
         <li><a href="#/">Home</a></li>
@@ -197,10 +208,10 @@ body:not(.is-home) #hero-home{display:none}
   <a class="skip" href="#main">Skip to main content</a>
   <header class="sitehead">
     <div class="wrap header-inner">
-      <a class="brand" href="#/" aria-label="Span Review home">
+      <a class="brand" href="#/" aria-label="Brickscore home">
         <img src="assets/mark.svg" alt="" width="40" height="40">
         <span>
-          <b>SPAN REVIEW</b>
+          <b>BRICK<em>SCORE</em></b>
           <small>INFRASTRUCTURE INTELLIGENCE</small>
         </span>
       </a>
@@ -225,7 +236,7 @@ body:not(.is-home) #hero-home{display:none}
       <div class="foot-summary">
         <a class="foot-brand" href="#/">
           <img src="assets/mark.svg" alt="" width="28" height="28">
-          <span>Span Review</span>
+          <span>Brick<em>score</em></span>
         </a>
         <p class="foot-caption">Independent coverage of structural design, civil delivery, and the contractors building global infrastructure.</p>
       </div>
@@ -245,7 +256,7 @@ body:not(.is-home) #hero-home{display:none}
   <div class="dialog-head">
     <div>
       <p class="dialog-kicker">Quick index</p>
-      <h2 id="search-heading">Search Span Review</h2>
+      <h2 id="search-heading">Search Brickscore</h2>
     </div>
     <button class="icon-button close-search" type="button" data-action="close-search" aria-label="Close search"></button>
   </div>
@@ -257,7 +268,7 @@ body:not(.is-home) #hero-home{display:none}
   <div id="search-results" aria-live="polite"></div>
 </dialog>
 <div class="toast" role="status" id="toast"></div>
-<noscript>Enable JavaScript to browse Span Review’s projects, companies, news, and reader reviews.</noscript>
+<noscript>Enable JavaScript to browse Brickscore’s projects, companies, news, and community reviews.</noscript>
 
 <script>
 (function(){
@@ -327,10 +338,10 @@ body:not(.is-home) #hero-home{display:none}
       float rise=smoothstep(front-.02,front+.26,uv.y+(d-.5)*.5);
       float haze=S*(.3+.46*d);
       float a=clamp(max(rest,max(rise*.97,haze)),0.,1.);
-      vec3 nitA=vec3(.40,.45,.57),nitB=vec3(.15,.19,.29);
-      vec3 c=mix(nitB,nitA,d*1.1);
+      vec3 nitA=vec3(.30,.54,.53),nitB=vec3(.07,.16,.17);
+      vec3 c=mix(nitB,nitA,d*1.08);
       float glow=exp(-dot((uv-vec2(.68,.72))*vec2(1.7,2.6),(uv-vec2(.68,.72))*vec2(1.7,2.6))*3.2);
-      c=mix(c,vec3(.86,.55,.27),glow*.42*(1.-S));
+      c=mix(c,vec3(.96,.91,.81),glow*.36*(1.-S));
       O=vec4(c*a,a);
     }`;
     const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);
