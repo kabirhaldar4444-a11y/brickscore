@@ -1,6 +1,6 @@
 import { env } from 'cloudflare:workers';
 import { getChatGPTUser } from '../../chatgpt-auth';
-import { ensureSeedReviews } from '../../../lib/review-seed';
+import { ensureSeedReviews, SEED_REVIEWS, type SeedReviewRow } from '../../../lib/review-seed';
 
 export const dynamic = 'force-dynamic';
 const companyIds = [
@@ -30,15 +30,48 @@ export async function GET(request: Request) {
   if (rawRating && (!Number.isInteger(ratingFilter) || ratingFilter < 1 || ratingFilter > 5)) return json({error:'Invalid rating filter.'},400);
   const page = Number(params.get('page') || 1);
   if (!Number.isSafeInteger(page) || page < 1 || page > 100000) return json({error:'Invalid page.'},400);
-  const db = env.DB;
-  if (!db) return json({error:'The review database is unavailable.'},503);
-  await ensureSeedReviews(db);
+  const db = (env as { DB?: D1Database } | undefined)?.DB;
   const user = await getChatGPTUser();
+  const size = 10;
+  if (!db) {
+    // Fallback for Node/Vercel deployments without Cloudflare D1 binding
+    const scoped = SEED_REVIEWS.filter(r => (kind === 'all' || (r.kind === kind && (!subject || r.subject === subject))));
+    const breakdown: Record<number, number> = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+    let sum = 0;
+    for (const r of scoped) {
+      breakdown[r.rating] = (breakdown[r.rating] || 0) + 1;
+      sum += r.rating;
+    }
+    const filtered = (ratingFilter ? scoped.filter(r => r.rating === ratingFilter) : scoped)
+      .slice()
+      .sort((a: SeedReviewRow, b: SeedReviewRow) => b.updatedAt - a.updatedAt);
+    const items = filtered.slice((page - 1) * size, page * size).map((r, idx) => ({
+      id: (page - 1) * size + idx + 1,
+      kind: r.kind,
+      subject: r.subject,
+      rating: r.rating,
+      displayName: r.displayName,
+      body: r.body,
+      updatedAt: r.updatedAt,
+      mine: 0,
+    }));
+    return json({
+      total: scoped.length,
+      average: scoped.length ? Number((sum / scoped.length).toFixed(1)) : null,
+      filteredTotal: filtered.length,
+      breakdown,
+      items,
+      myReview: null,
+      signedIn: Boolean(user),
+      page,
+      size,
+    });
+  }
+  await ensureSeedReviews(db);
   const baseWhere = kind === 'all' ? '1 = 1' : (subject ? 'kind = ? AND subject = ?' : 'kind = ?');
   const baseArgs: Array<string | number> = kind === 'all' ? [] : (subject ? [kind, subject] : [kind]);
   const listWhere = ratingFilter ? `${baseWhere} AND rating = ?` : baseWhere;
   const listArgs = ratingFilter ? [...baseArgs, ratingFilter] : baseArgs;
-  const size = 10;
   const statements = [
     db.prepare('SELECT COUNT(*) AS total, ROUND(AVG(rating),1) AS average FROM reviews WHERE '+baseWhere).bind(...baseArgs),
     db.prepare('SELECT rating, COUNT(*) AS count FROM reviews WHERE '+baseWhere+' GROUP BY rating').bind(...baseArgs),
