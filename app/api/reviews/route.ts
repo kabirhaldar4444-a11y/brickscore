@@ -3,11 +3,25 @@ import { getChatGPTUser } from '../../chatgpt-auth';
 import { ensureSeedReviews, SEED_REVIEWS, type SeedReviewRow } from '../../../lib/review-seed';
 
 export const dynamic = 'force-dynamic';
-const companyIds = [
-  'skanska', 'strabag', 'balfour-beatty', 'multiplex', 'cpb-contractors', 'john-holland',
-  'haif', 'trojan', 'hbk', 'gamuda', 'woh-hup', 'gammon'
-];
-const projectIds = companyIds.flatMap(id => Array.from({ length: 8 }, (_, idx) => `${id}-${idx + 1}`));
+const companyProjectCounts: Record<string, number> = {
+  skanska: 8,
+  strabag: 8,
+  'balfour-beatty': 8,
+  multiplex: 8,
+  'cpb-contractors': 8,
+  'john-holland': 8,
+  haif: 8,
+  trojan: 8,
+  hbk: 8,
+  gamuda: 8,
+  'woh-hup': 8,
+  gammon: 8,
+  'clark-asia': 5,
+};
+const companyIds = Object.keys(companyProjectCounts);
+const projectIds = companyIds.flatMap(id =>
+  Array.from({ length: companyProjectCounts[id] }, (_, idx) => `${id}-${idx + 1}`)
+);
 const subjects: Record<string, Set<string>> = {
   customer: new Set(projectIds),
   employee: new Set(companyIds),

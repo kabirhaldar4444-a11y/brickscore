@@ -96,7 +96,8 @@
   }
 
   function updateSavedNav() {
-    $('.saved-nav').innerHTML = icon('bookmark') + '<span>Saved</span>' + (saved.length ? `<b class="saved-count">${saved.length}</b>` : '');
+    const savedNav = $('.saved-nav');
+    if (savedNav) savedNav.innerHTML = icon('bookmark') + '<span>Saved</span>' + (saved.length ? `<b class="saved-count">${saved.length}</b>` : '');
     const heroSaved = $('#hero-saved-link');
     if (heroSaved) heroSaved.textContent = saved.length ? `Saved (${saved.length})` : 'Saved';
   }
@@ -117,7 +118,6 @@
         </a>
         ${item.sector ? `<span class="image-tag">${esc(item.sector)}</span>` : ''}
         <a class="photo-source-badge" href="${esc(item.imageCredit)}" target="_blank" rel="noopener noreferrer" title="${esc(item.imageLabel || 'Wikimedia Commons photo')}">Photo ↗</a>
-        ${saveButton('project', item.id, item.name)}
       </div>
       <div class="card-copy">
         <div class="card-meta-row">
@@ -180,11 +180,28 @@
     return match.map(card).join('');
   }
 
+  function clarkAsiaCards() {
+    return ['clark-asia-1', 'clark-asia-2', 'clark-asia-3']
+      .map(id => projectById[id])
+      .filter(Boolean)
+      .map(card)
+      .join('');
+  }
+
   function homeBody() {
+    const intlCount = companies.filter(c => c.international).length;
     return `<section class="home-reviews">
         ${sectionHead('Projects', '#/projects', 'View all projects')}
         <div id="home-filters">${chips(['Spotlight Picks', 'Rail', 'Tunnels', 'Highways', 'Healthcare', 'Commercial', 'Data centres'], homeSector, 'Project sectors')}</div>
         <div class="project-grid" id="home-cards">${homeCards()}</div>
+      </section>
+
+      <section class="home-reviews" aria-label="Clark Asia Featured Projects">
+        <div class="section-head">
+          <h2>Clark Asia · Featured Projects</h2>
+          <a class="section-link" href="https://www.clark-asia.com/our-work/projects" target="_blank" rel="noopener noreferrer">clark-asia.com/our-work/projects ↗</a>
+        </div>
+        <div class="project-grid" id="clark-asia-cards">${clarkAsiaCards()}</div>
       </section>
 
       <section class="home-news">
@@ -193,7 +210,7 @@
       </section>
 
       <section class="directory-strip">
-        ${sectionHead('12 International Companies', '#/companies', 'View all companies')}
+        ${sectionHead(`${intlCount} International Companies`, '#/companies', 'View all companies')}
         <div class="company-tiles">${companies.filter(c => c.international).map(companyTile).join('')}</div>
       </section>
 
@@ -225,7 +242,6 @@
         </a>
         ${item.sector ? `<span class="image-tag">${esc(item.sector)}</span>` : ''}
         <a class="photo-source-badge" href="${esc(item.imageCredit)}" target="_blank" rel="noopener noreferrer" title="${esc(item.imageLabel || 'Wikimedia Commons photo')}">Photo ↗</a>
-        ${saveButton('project', item.id, item.name)}
       </div>
       <div class="portfolio-body">
         <div class="portfolio-card-top">
@@ -260,20 +276,23 @@
     return `<p class="result-count">${matches.length} project ${matches.length === 1 ? 'record' : 'records'} (${ongoingCount} ongoing / awarded · ${completedCount} completed)</p>`
       + (matches.length
         ? `<div class="portfolio-grid">${matches.map(item => portfolioCard(item, true)).join('')}</div>`
-        : empty('No matching project records', 'Clear or adjust the search term, region, company, sector, or status filter to view all 96 records.', 'Reset register filters', 'reset-register'));
+        : empty('No matching project records', `Clear or adjust the search term, region, company, sector, or status filter to view all ${portfolioProjects.length} records.`, 'Reset register filters', 'reset-register'));
   }
 
   function projectIndex() {
     const intlCompanies = companies.filter(c => c.international);
+    const totalProjects = portfolioProjects.length;
+    const totalOngoing = portfolioProjects.filter(i => i.phase === 'ongoing').length;
+    const totalCompleted = totalProjects - totalOngoing;
     const sectors = ['All sectors', ...Array.from(new Set(portfolioProjects.map(i => i.sector))).sort()];
     return `<div class="section-head">
           <div>
-            ${lead('8 December 2026 Register', 'Projects (96 Records)', '6 ongoing or recently contracted projects and 2 completed projects per company across 12 international construction firms.')}
+            ${lead('8 December 2026 Register', `Projects (${totalProjects} Records)`, `Ongoing, awarded, and completed projects across ${intlCompanies.length} international construction firms.`)}
           </div>
           <div class="register-kpis">
-            <span class="kpi-pill"><b>12</b> Companies</span>
-            <span class="kpi-pill"><b>72</b> Ongoing / Awarded</span>
-            <span class="kpi-pill"><b>24</b> Completed</span>
+            <span class="kpi-pill"><b>${intlCompanies.length}</b> Companies</span>
+            <span class="kpi-pill"><b>${totalOngoing}</b> Ongoing / Awarded</span>
+            <span class="kpi-pill"><b>${totalCompleted}</b> Completed</span>
           </div>
         </div>
         <div class="filterbar register-filterbar">
@@ -289,7 +308,7 @@
 
   function companyIndex() {
     const selected = companies.filter(c => companyRegion === 'All regions' || c.region === companyRegion);
-    return lead('Company directory', 'Companies', '12 international construction leaders across Europe, Australia, Arab countries, and Asia.')
+    return lead('Company directory', 'Companies', `${companies.length} international construction leaders across Europe, Australia, Arab countries, and Asia.`)
       + chips(['All regions', 'Europe', 'Australia', 'Arab countries', 'Asia'], companyRegion, 'Company regions')
       + `<div class="company-grid">${selected.map(c => {
         const ongoing = c.portfolio ? c.portfolio.filter(p => p.phase === 'ongoing').length : 0;
@@ -312,12 +331,11 @@
   function newsCard(s) {
     return `<article class="news-card">
       <div class="news-card-copy">
-        <div class="wire-meta">${tag(s.tag)}${dateTag(s.date)}</div>
+        <div class="wire-meta">${tag(s.tag)}</div>
         <h3><a href="#/story/${s.id}">${esc(s.title)}</a></h3>
         <p>${esc(s.deck)}</p>
         <span class="news-company">${icon('building')}${esc(companyById[s.company].name)}</span>
       </div>
-      ${saveButton('story', s.id, s.title)}
     </article>`;
   }
 
@@ -348,7 +366,7 @@
       ? `${item.name} is listed as a completed landmark project by ${c.name} in ${item.location}.`
       : `${item.name} is an active, awarded, or scheduled delivery programme for ${c.name} as of the 8 December 2026 research register.`;
     return breadcrumb('Projects', '#/projects', item.name)
-      + `<div class="article-top"><div>${lead(`${c.short} · ${item.sector}`, item.name, item.details)}</div>${saveButton('project', item.id, item.name, true)}</div>
+      + `<div class="article-top"><div>${lead(`${c.short} · ${item.sector}`, item.name, item.details)}</div></div>
       <div class="byline">${regionIcon(item.location)}<span>·</span><a href="#/company/${c.id}">${c.flag ? esc(c.flag) + ' ' : ''}${esc(c.name)}</a><span>·</span>${portfolioStatusBadge(item)}</div>
       <figure class="feature-image">
         <img src="${esc(item.image)}" data-fallback="${esc(item.imageFallback)}" alt="${esc(item.imageLabel || item.name)}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=this.dataset.fallback;">
@@ -382,7 +400,7 @@
         </aside>
       </div>
       ${readerReviews.strip('customer', item.id)}
-      ${siblings.length ? `<section class="related-block">${sectionHead('More projects from ' + c.short, '#/company/' + c.id, 'Full 8-project portfolio')}<div class="project-grid">${siblings.map(card).join('')}</div></section>` : ''}
+      ${siblings.length ? `<section class="related-block">${sectionHead('More projects from ' + c.short, '#/company/' + c.id, `Full ${c.portfolio.length}-project portfolio`)}<div class="project-grid">${siblings.map(card).join('')}</div></section>` : ''}
       ${relatedNews(c.id)}`;
   }
 
@@ -416,7 +434,7 @@
             <p class="eyebrow"><i></i>Research date · 8 December 2026</p>
             <h2>Published Project Portfolio (${c.portfolio.length})</h2>
           </div>
-          <a class="section-link" href="#/projects">Browse all 96 records</a>
+          <a class="section-link" href="#/projects">Browse all ${portfolioProjects.length} records</a>
         </div>
         <div id="company-portfolio-filters">
           <div class="chips" role="group" aria-label="Portfolio status">
@@ -436,7 +454,7 @@
   function storyPage(s) {
     const c = companyById[s.company], p = projectById[s.project];
     return breadcrumb('News & Insights', '#/news', s.tag)
-      + `<div class="article-top">${lead(s.tag, s.title, '')}${saveButton('story', s.id, s.title, true)}</div>
+      + `<div class="article-top">${lead(s.tag, s.title, '')}</div>
       <div class="byline">${dateTag(s.date)}<span>·</span><a href="#/company/${c.id}">${esc(c.name)}</a></div>
       <div class="reading-layout story-layout">
         <article class="prose">
@@ -520,8 +538,11 @@
       if (a.dataset.nav === tab) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
-    if (tab === 'saved') $('.saved-nav').setAttribute('aria-current', 'page');
-    else $('.saved-nav').removeAttribute('aria-current');
+    const savedNav = $('.saved-nav');
+    if (savedNav) {
+      if (tab === 'saved') savedNav.setAttribute('aria-current', 'page');
+      else savedNav.removeAttribute('aria-current');
+    }
     document.body.classList.remove('menu-open');
     $('.menu-toggle').setAttribute('aria-expanded', 'false');
     $('.menu-toggle').setAttribute('aria-label', 'Open navigation');
@@ -557,16 +578,19 @@
     $('#search-input').focus();
   }
 
-  $('.search-toggle').innerHTML = `${icon('search')}<span>Search</span><kbd class="kbd-hint">/</kbd>`;
-  $('.close-search').innerHTML = icon('close');
-  $('.search-field-icon').innerHTML = icon('search');
-  $('#search-input').addEventListener('input', searchResults);
-  dialog.addEventListener('click', e => {
-    if (e.target === dialog) {
-      const box = dialog.getBoundingClientRect();
-      if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) dialog.close();
-    }
-  });
+  const searchToggle = $('.search-toggle');
+  if (searchToggle) searchToggle.innerHTML = `${icon('search')}<span>Search</span><kbd class="kbd-hint">/</kbd>`;
+  if ($('.close-search')) $('.close-search').innerHTML = icon('close');
+  if ($('.search-field-icon')) $('.search-field-icon').innerHTML = icon('search');
+  if ($('#search-input')) $('#search-input').addEventListener('input', searchResults);
+  if (dialog) {
+    dialog.addEventListener('click', e => {
+      if (e.target === dialog) {
+        const box = dialog.getBoundingClientRect();
+        if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) dialog.close();
+      }
+    });
+  }
 
   document.addEventListener('click', e => {
     const target = e.target.closest('a,button');
@@ -574,6 +598,7 @@
     if (target.classList.contains('skip')) { e.preventDefault(); main.focus(); return; }
     if (dialog.open && target.matches('.search-hit')) dialog.close();
     if (target.dataset.save) { setSaved(target.dataset.save); return; }
+    const action = target.dataset.action;
     if (action === 'scroll-content') { main.scrollIntoView({ behavior: 'smooth' }); return; }
     if (action === 'search') openSearch();
     else if (action === 'close-search') dialog.close();
@@ -638,7 +663,7 @@
   });
 
   document.addEventListener('keydown', e => {
-    if (e.key === '/' && !document.querySelector('dialog[open]') && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) {
+    if (e.key === '/' && $('.search-toggle') && dialog && !document.querySelector('dialog[open]') && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) {
       e.preventDefault();
       openSearch();
     }

@@ -16,7 +16,7 @@
 :root{
   --u:min(calc(100vw/1600),calc(100vh/900));
   --dip:0;
-  --p0:1;--p1:0;--p2:0;
+  --p0:1;--p1:0;--p2:0;--p3:0;--p4:0;
   --ink-hero:#f6e8d0;
   --nav-hero:#f6e8d0;
   --soft-hero:#eedfc4;
@@ -57,7 +57,7 @@ body:not(.is-home) #hero-home{display:none}
 .hero .layer,.hero .layer img{position:absolute;inset:0;width:100%;height:100%}
 .hero .layer img{display:block;object-fit:cover;object-position:50% 60%}
 .hero .sky img{filter:blur(calc(7*var(--u))) brightness(.46) saturate(1.1);transform:scale(1.06);transition:opacity .45s ease}
-.hero #sky0{opacity:var(--p0)}.hero #sky1{opacity:var(--p1)}.hero #sky2{opacity:var(--p2)}
+.hero #sky0{opacity:var(--p0)}.hero #sky1{opacity:var(--p1)}.hero #sky2{opacity:var(--p2)}.hero #sky3{opacity:var(--p3)}.hero #sky4{opacity:var(--p4)}
 .hero .sky-night-wash{
   position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(180deg,rgba(12,32,33,.78) 0%,rgba(12,32,33,.34) 46%,rgba(12,32,33,.66) 100%);
@@ -92,16 +92,16 @@ body:not(.is-home) #hero-home{display:none}
 .hero h1 i{font-style:normal;color:#6ba9a7}
 .hero h1 .y{display:inline;color:#f6e8d0}
 .hero .dock{margin-top:auto;padding-bottom:calc(36*var(--u));display:flex;flex-direction:column;align-items:center}
-.hero .toggle{position:relative;display:grid;grid-template-columns:repeat(3,1fr);width:min(calc(820*var(--u)),calc(100vw - 32px));height:calc(86*var(--u));padding:calc(3*var(--u));gap:calc(3*var(--u));border-radius:calc(16*var(--u));overflow:hidden;
+.hero .toggle{position:relative;display:grid;grid-template-columns:repeat(5,1fr);width:min(calc(1360*var(--u)),calc(100vw - 32px));height:calc(84*var(--u));padding:calc(3*var(--u));gap:calc(3*var(--u));border-radius:calc(16*var(--u));overflow:hidden;
   background:rgba(12,32,33,.56);border:1px solid rgba(107,169,167,.38);-webkit-backdrop-filter:blur(calc(16*var(--u)));backdrop-filter:blur(calc(16*var(--u)))}
-.hero .toggle button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(3*var(--u));padding:0 calc(10*var(--u));border-radius:calc(13*var(--u));color:#f6e8d0;overflow:hidden}
+.hero .toggle button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(3*var(--u));padding:0 calc(8*var(--u));border-radius:calc(13*var(--u));color:#f6e8d0;overflow:hidden;min-width:0}
 .hero .toggle button:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(155deg,#fffaf0 0%,#f6e8d0 88%);box-shadow:inset 0 0 calc(18*var(--u)) rgba(255,255,255,.65);opacity:var(--on);transition:opacity .38s cubic-bezier(.22,1,.36,1)}
-.hero .toggle button:after{content:"";position:absolute;left:calc(16*var(--u));right:calc(16*var(--u));bottom:calc(6*var(--u));height:2px;border-radius:99px;background:#3a7371;opacity:calc(var(--on) * .72);transform-origin:left center;transform:scaleX(calc(var(--on) * var(--prog, 0)));pointer-events:none}
+.hero .toggle button:after{content:"";position:absolute;left:calc(14*var(--u));right:calc(14*var(--u));bottom:calc(6*var(--u));height:2px;border-radius:99px;background:#3a7371;opacity:calc(var(--on) * .72);transform-origin:left center;transform:scaleX(calc(var(--on) * var(--prog, 0)));pointer-events:none}
 .hero .toggle b,.hero .toggle small{position:relative;color:color-mix(in srgb,#0c2021 calc(var(--on)*100%),#f6e8d0);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;transition:color .28s ease}
-.hero .toggle b{font-size:calc(18.5*var(--u));font-weight:500;letter-spacing:-.012em}
-.hero .toggle small{font-size:calc(14*var(--u));opacity:.78}
+.hero .toggle b{font-size:calc(15.5*var(--u));font-weight:500;letter-spacing:-.012em}
+.hero .toggle small{font-size:calc(12.5*var(--u));opacity:.78}
 .hero .toggle button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
-.hero #p0{--on:var(--p0)}.hero #p1{--on:var(--p1)}.hero #p2{--on:var(--p2)}
+.hero #p0{--on:var(--p0)}.hero #p1{--on:var(--p1)}.hero #p2{--on:var(--p2)}.hero #p3{--on:var(--p3)}.hero #p4{--on:var(--p4)}
 .hero .cap{margin-top:calc(20*var(--u));text-align:center;font-size:calc(16.4*var(--u));line-height:1.35;color:var(--soft-hero);max-width:calc(680*var(--u));opacity:calc(1 - var(--dip)*.7)}
 .hero .scroll-cue{
   margin-top:calc(14*var(--u));
@@ -121,8 +121,10 @@ body:not(.is-home) #hero-home{display:none}
   .hero h1{margin-top:34px;padding:0 16px;font-size:clamp(34px,10.2vw,54px)}
   .hero .layer img,.hero .home .cut{object-position:62% 60%!important}
   .hero .dock{width:100%;padding:0 16px 24px}
-  .hero .toggle{width:100%;max-width:520px;height:72px}
-  .hero .toggle b{font-size:15px}.hero .toggle small{font-size:11.5px}
+  .hero .toggle{display:flex;overflow-x:auto;scrollbar-width:none;width:100%;max-width:100%;height:70px}
+  .hero .toggle::-webkit-scrollbar{display:none}
+  .hero .toggle button{flex:0 0 210px}
+  .hero .toggle b{font-size:14px}.hero .toggle small{font-size:11.5px}
   .hero .cap{font-size:14px;max-width:360px}
   .hero .cap br{display:none}
 }
@@ -137,6 +139,8 @@ body:not(.is-home) #hero-home{display:none}
     <img id="sky0" alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/Rheinauhafen_waterfront_complex_in_Cologne,_Germany_(48988341272).jpg?width=1200" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='assets/fehmarn.webp';">
     <img id="sky1" alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/Apartments_Docklands_Melbourne.jpg?width=1200" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='assets/skytree.webp';">
     <img id="sky2" alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/Lusail_skyline_with_the_Lusail_Marina_Iconic_Development_in_the_center.jpg?width=1200" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='assets/skytree.webp';">
+    <img id="sky3" alt="" src="assets/sagarmala.jpg" onerror="this.onerror=null;this.src='assets/fehmarn.webp';">
+    <img id="sky4" alt="" src="assets/gift-city.jpg" onerror="this.onerror=null;this.src='assets/skytree.webp';">
     <div class="sky-night-wash" aria-hidden="true"></div>
   </div>
   <div class="layer home">
@@ -151,6 +155,14 @@ body:not(.is-home) #hero-home{display:none}
     <div class="set" id="set2">
       <div class="layer ground"><img alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/Lusail_skyline_with_the_Lusail_Marina_Iconic_Development_in_the_center.jpg?width=1600" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='assets/skytree.webp';"></div>
       <img class="cut" alt="Lusail Marina skyline for Lusail Residential Tower" src="https://commons.wikimedia.org/wiki/Special:FilePath/Lusail_skyline_with_the_Lusail_Marina_Iconic_Development_in_the_center.jpg?width=1600" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='assets/skytree.webp';">
+    </div>
+    <div class="set" id="set3">
+      <div class="layer ground"><img alt="" src="assets/sagarmala.jpg" onerror="this.onerror=null;this.src='assets/fehmarn.webp';"></div>
+      <img class="cut" alt="Deepwater container terminal and coastal rail link for Sagarmala Project Maritime Network" src="assets/sagarmala.jpg" onerror="this.onerror=null;this.src='assets/fehmarn.webp';">
+    </div>
+    <div class="set" id="set4">
+      <div class="layer ground"><img alt="" src="assets/gift-city.jpg" onerror="this.onerror=null;this.src='assets/skytree.webp';"></div>
+      <img class="cut" alt="GIFT City towers and riverfront smart infrastructure in Gandhinagar, Gujarat" src="assets/gift-city.jpg" onerror="this.onerror=null;this.src='assets/skytree.webp';">
     </div>
   </div>
   <div class="tilt" aria-hidden="true"></div>
@@ -186,10 +198,7 @@ body:not(.is-home) #hero-home{display:none}
         <li><a href="#/news">News &amp; Insights</a></li>
         <li><a href="#/about">About</a></li>
       </ul>
-      <div class="side">
-        <a href="#/saved" id="hero-saved-link">Saved</a>
-        <a class="cta" id="hero-cta" href="#/project/strabag-6">View Project</a>
-      </div>
+      <div class="side" aria-hidden="true"></div>
     </header>
     <h1><span class="l1" id="hero-h1-top">River Water Heat Pump</span><span><i id="hero-h1-mid">150 MW</i> <span class="y" id="hero-h1-end">Cologne</span></span></h1>
     <div class="dock">
@@ -197,8 +206,10 @@ body:not(.is-home) #hero-home{display:none}
         <button id="p0" type="button" aria-pressed="true"><b>River Water Heat Pump</b><small>Cologne · 150 MW</small></button>
         <button id="p1" type="button" aria-pressed="false"><b>BLVD – Melbourne Square Stage 2</b><small>Melbourne · High-Rise</small></button>
         <button id="p2" type="button" aria-pressed="false"><b>Lusail Residential Tower</b><small>Lusail · Qatar</small></button>
+        <button id="p3" type="button" aria-pressed="false"><b>Sagarmala Maritime Network</b><small>Coastal India · Ports</small></button>
+        <button id="p4" type="button" aria-pressed="false"><b>GIFT City (Tec-City)</b><small>Gujarat · Smart City</small></button>
       </div>
-      <p class="cap" id="hero-cap">150 MW heating infrastructure in Cologne scheduled for completion in 2028 by STRABAG SE.<br>Select a project above or scroll below for 12 international contractors and 96 projects.</p>
+      <p class="cap" id="hero-cap">150 MW heating infrastructure in Cologne scheduled for completion in 2028 by STRABAG SE.<br>Select a project above or scroll below for 13 international contractors and 101 projects.</p>
       <button type="button" class="scroll-cue" data-action="scroll-content" aria-label="Scroll to projects and coverage">Explore coverage ↓</button>
     </div>
   </div>
@@ -224,8 +235,6 @@ body:not(.is-home) #hero-home{display:none}
         <a href="#/about" data-nav="about">About</a>
       </nav>
       <div class="tools">
-        <button type="button" class="search-toggle" aria-label="Search projects, companies, and news" data-action="search"></button>
-        <a href="#/saved" class="saved-nav" aria-label="Reading list"></a>
         <button type="button" class="menu-toggle icon-button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav" data-action="menu"></button>
       </div>
     </div>
@@ -286,7 +295,7 @@ body:not(.is-home) #hero-home{display:none}
       end:'Cologne',
       cta:'View Project',
       href:'#/project/strabag-6',
-      cap:'150 MW heating infrastructure in Cologne scheduled for completion in 2028 by STRABAG SE.<br>Select a project above or scroll below for 12 international contractors and 96 projects.'
+      cap:'150 MW heating infrastructure in Cologne scheduled for completion in 2028 by STRABAG SE.<br>Select a project above or scroll below for 13 international contractors and 101 projects.'
     },
     {
       id:'multiplex-3',
@@ -295,7 +304,7 @@ body:not(.is-home) #hero-home{display:none}
       end:'Melbourne',
       cta:'View Project',
       href:'#/project/multiplex-3',
-      cap:'High-rise residential tower development in Melbourne currently ongoing under Multiplex.<br>Select a project above or scroll below for 12 international contractors and 96 projects.'
+      cap:'High-rise residential tower development in Melbourne currently ongoing under Multiplex.<br>Select a project above or scroll below for 13 international contractors and 101 projects.'
     },
     {
       id:'hbk-4',
@@ -304,7 +313,25 @@ body:not(.is-home) #hero-home{display:none}
       end:'Qatar',
       cta:'View Project',
       href:'#/project/hbk-4',
-      cap:'Main construction works for Commercial Bank in Lusail executed by HBK Contracting.<br>Select a project above or scroll below for 12 international contractors and 96 projects.'
+      cap:'Main construction works for Commercial Bank in Lusail executed by HBK Contracting.<br>Select a project above or scroll below for 13 international contractors and 101 projects.'
+    },
+    {
+      id:'clark-asia-4',
+      top:'Sagarmala Project',
+      mid:'Maritime',
+      end:'Network',
+      cta:'View Project',
+      href:'#/project/clark-asia-4',
+      cap:'Port modernization, deepwater terminals, and coastal rail-road hinterland links across India via Clark Asia.<br>Select a project above or scroll below for 13 international contractors and 101 projects.'
+    },
+    {
+      id:'clark-asia-5',
+      top:'GIFT City',
+      mid:'Smart Hub',
+      end:'Gujarat',
+      cta:'View Project',
+      href:'#/project/clark-asia-5',
+      cap:'Gujarat International Finance Tec-City featuring utility tunnels, district cooling, and global financial towers via Clark Asia.<br>Select a project above or scroll below for 13 international contractors and 101 projects.'
     }
   ];
 
@@ -359,15 +386,15 @@ body:not(.is-home) #hero-home{display:none}
 
   function show(idx){
     const item=heroItems[idx]||heroItems[0];
-    for(let i=0;i<3;i++){
+    for(let i=0;i<heroItems.length;i++){
       const isOn=i===idx;
       $('set'+i).classList.toggle('is-on',isOn);
     }
     $('hero-h1-top').textContent=item.top;
     $('hero-h1-mid').textContent=item.mid;
     $('hero-h1-end').textContent=item.end;
-    $('hero-cta').textContent=item.cta;
-    $('hero-cta').href=item.href;
+    const ctaEl=$('hero-cta');
+    if(ctaEl){ctaEl.textContent=item.cta;ctaEl.href=item.href;}
     $('hero-cap').innerHTML=item.cap;
   }
 
@@ -376,7 +403,7 @@ body:not(.is-home) #hero-home{display:none}
     if(idx===target&&queued===null)return;
     autoElapsed=0;
     root.setProperty('--prog','0');
-    for(let i=0;i<3;i++){
+    for(let i=0;i<heroItems.length;i++){
       const isOn=i===idx;
       $('p'+i).setAttribute('aria-pressed',String(isOn));
       root.setProperty('--p'+i,isOn?'1':'0');
@@ -385,7 +412,7 @@ body:not(.is-home) #hero-home{display:none}
     if(animating)queued=idx;else begin(idx,clock);
   }
   function begin(idx,now){target=idx;start=now;swapped=false;animating=true;autoElapsed=0}
-  for(let i=0;i<3;i++)$('p'+i).onclick=()=>pick(i);
+  for(let i=0;i<heroItems.length;i++)$('p'+i).onclick=()=>pick(i);
   const dockEl=document.querySelector('.hero .toggle');
   if(dockEl){
     dockEl.addEventListener('pointerenter',()=>{dockHover=true});
