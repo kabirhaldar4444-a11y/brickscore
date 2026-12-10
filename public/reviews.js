@@ -56,6 +56,11 @@ const readerReviews = (function () {
           <div class="page-lead">
             <p class="eyebrow"><i></i>Global feedback index</p>
             <h1>Reviews</h1>
+            <div class="chips reviews-kind-chips" role="navigation" aria-label="Review categories">
+              <a class="chip" href="#/reviews" aria-pressed="${kind === 'all' && !subject}">All reviews</a>
+              <a class="chip" href="#/reviews/customer" aria-pressed="${kind === 'customer' && !subject}">Project reviews</a>
+              <a class="chip" href="#/reviews/employee" aria-pressed="${kind === 'employee' && !subject}">Workforce reviews</a>
+            </div>
           </div>
           <div class="community-filters">
             <label class="select-label">
@@ -171,12 +176,23 @@ const readerReviews = (function () {
       } else {
         const shownTotal = Number(data.filteredTotal ?? data.total);
         const last = Math.max(1, Math.ceil(shownTotal / data.size));
-        content.innerHTML = `${data.items.length
+        const breakdown = data.breakdown || {};
+        const ratingChips = [5, 4, 3, 2, 1]
+          .filter(star => Number(breakdown[star] || 0) > 0 || String(star) === selectedRating)
+          .map(star => `<button type="button" class="chip" data-review-rating="${star}" aria-pressed="${selectedRating === String(star)}">${ratingInfo(star).emoji} ${ratingInfo(star).label}</button>`)
+          .join('');
+        const summaryBar = `<div class="review-summary-bar">
+          <span class="review-filter-label">Filter by rating</span>
+          <div class="chips review-rating-chips" role="group" aria-label="Filter by rating">
+            <button type="button" class="chip" data-review-rating="" aria-pressed="${selectedRating === ''}">All ratings</button>
+            ${ratingChips}
+          </div>
+        </div>`;
+        content.innerHTML = `${summaryBar}${data.items.length
             ? `<div class="reader-grid">${data.items.map(reviewCard).join('')}</div>`
-            : '<div class="review-empty"><div><strong>No submissions found</strong><p>Be the first reader to share a perspective here.</p></div></div>'}
+            : '<div class="review-empty"><div><strong>No submissions found</strong><p>No reviews match the selected rating filter.</p></div></div>'}
           ${last > 1 ? `<div class="pagination">
             ${page > 1 ? '<button class="chip" data-review-action="previous">Previous</button>' : ''}
-            <span>Page ${page} of ${last}</span>
             ${page < last ? '<button class="chip" data-review-action="next">Next</button>' : ''}
           </div>` : ''}`;
       }

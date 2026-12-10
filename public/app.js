@@ -149,12 +149,11 @@
   }
 
   function companyTile(c) {
-    const count = c.portfolio ? ` · ${c.portfolio.length} projects` : '';
     return `<a href="#/company/${c.id}" class="company-tile">
       <span class="company-monogram m-${c.id}">${esc(c.mark)}</span>
       <span class="company-tile-body">
         <b>${esc(c.name)}</b>
-        <small>${c.flag ? esc(c.flag) + ' ' : ''}${esc(c.country)}${count}</small>
+        <small>${c.flag ? esc(c.flag) + ' ' : ''}${esc(c.country)}</small>
       </span>
       <span class="tile-arrow" aria-hidden="true">${icon('arrow')}</span>
     </a>`;
@@ -189,7 +188,6 @@
   }
 
   function homeBody() {
-    const intlCount = companies.filter(c => c.international).length;
     return `<section class="home-reviews">
         ${sectionHead('Projects', '#/projects', 'View all projects')}
         <div id="home-filters">${chips(['Spotlight Picks', 'Rail', 'Tunnels', 'Highways', 'Healthcare', 'Commercial', 'Data centres'], homeSector, 'Project sectors')}</div>
@@ -210,7 +208,7 @@
       </section>
 
       <section class="directory-strip">
-        ${sectionHead(`${intlCount} International Companies`, '#/companies', 'View all companies')}
+        ${sectionHead('International Companies', '#/companies', 'View all companies')}
         <div class="company-tiles">${companies.filter(c => c.international).map(companyTile).join('')}</div>
       </section>
 
@@ -271,28 +269,17 @@
 
   function registerResults() {
     const matches = registerMatches();
-    const ongoingCount = matches.filter(i => i.phase === 'ongoing').length;
-    const completedCount = matches.length - ongoingCount;
-    return `<p class="result-count">${matches.length} project ${matches.length === 1 ? 'record' : 'records'} (${ongoingCount} ongoing / awarded · ${completedCount} completed)</p>`
-      + (matches.length
-        ? `<div class="portfolio-grid">${matches.map(item => portfolioCard(item, true)).join('')}</div>`
-        : empty('No matching project records', `Clear or adjust the search term, region, company, sector, or status filter to view all ${portfolioProjects.length} records.`, 'Reset register filters', 'reset-register'));
+    return matches.length
+      ? `<div class="portfolio-grid register-grid">${matches.map(item => portfolioCard(item, true)).join('')}</div>`
+      : empty('No matching project records', 'Clear or adjust the search term, region, company, sector, or status filter to view all project records.', 'Reset register filters', 'reset-register');
   }
 
   function projectIndex() {
     const intlCompanies = companies.filter(c => c.international);
-    const totalProjects = portfolioProjects.length;
-    const totalOngoing = portfolioProjects.filter(i => i.phase === 'ongoing').length;
-    const totalCompleted = totalProjects - totalOngoing;
     const sectors = ['All sectors', ...Array.from(new Set(portfolioProjects.map(i => i.sector))).sort()];
     return `<div class="section-head">
           <div>
-            ${lead('8 December 2026 Register', `Projects (${totalProjects} Records)`, `Ongoing, awarded, and completed projects across ${intlCompanies.length} international construction firms.`)}
-          </div>
-          <div class="register-kpis">
-            <span class="kpi-pill"><b>${intlCompanies.length}</b> Companies</span>
-            <span class="kpi-pill"><b>${totalOngoing}</b> Ongoing / Awarded</span>
-            <span class="kpi-pill"><b>${totalCompleted}</b> Completed</span>
+            ${lead('8 December 2026 Register', 'Projects', 'Ongoing, awarded, and completed projects across international construction firms.')}
           </div>
         </div>
         <div class="filterbar register-filterbar">
@@ -308,17 +295,14 @@
 
   function companyIndex() {
     const selected = companies.filter(c => companyRegion === 'All regions' || c.region === companyRegion);
-    return lead('Company directory', 'Companies', `${companies.length} international construction leaders across Europe, Australia, Arab countries, and Asia.`)
+    return lead('Company directory', 'Companies', 'International construction leaders across Europe, Australia, Arab countries, and Asia.')
       + chips(['All regions', 'Europe', 'Australia', 'Arab countries', 'Asia'], companyRegion, 'Company regions')
       + `<div class="company-grid">${selected.map(c => {
-        const ongoing = c.portfolio ? c.portfolio.filter(p => p.phase === 'ongoing').length : 0;
-        const completed = c.portfolio ? c.portfolio.filter(p => p.phase === 'completed').length : 0;
         return `<article class="company-card">
           ${companyTile(c)}
           <div class="company-card-copy">
             <span class="category">${esc(c.focus)}</span>
             <p>${esc(c.bio)}</p>
-            ${c.portfolio ? `<div class="company-portfolio-summary"><span>${ongoing} ongoing / awarded</span><span>·</span><span>${completed} completed</span></div>` : ''}
             <div class="company-card-actions">
               <a class="inline-link" href="#/company/${c.id}">View company &amp; projects</a>
               ${c.website ? `<a class="website-link" href="${esc(c.website)}" target="_blank" rel="noopener noreferrer">Official site ${icon('external')}</a>` : ''}
@@ -331,7 +315,7 @@
   function newsCard(s) {
     return `<article class="news-card">
       <div class="news-card-copy">
-        <div class="wire-meta">${tag(s.tag)}</div>
+        <div class="wire-meta">${tag(s.tag)}${dateTag(s.date)}</div>
         <h3><a href="#/story/${s.id}">${esc(s.title)}</a></h3>
         <p>${esc(s.deck)}</p>
         <span class="news-company">${icon('building')}${esc(companyById[s.company].name)}</span>
@@ -341,8 +325,8 @@
 
   function newsIndex() {
     const selected = stories.filter(s => newsType === 'All updates' || s.type === newsType);
-    return lead('Editorial wire', 'News & Insights', 'Recent contract awards, tunnelling milestones, and forward commissioning schedules across our coverage list.')
-      + chips(['All updates', 'News', 'Plans'], newsType, 'News types')
+    return lead('Editorial wire', 'News & Insights', 'Contract awards, engineering insights, tunnelling milestones, and forward commissioning schedules across global contractors.')
+      + chips(['All updates', 'News', 'Insights', 'Plans'], newsType, 'News types')
       + `<div class="news-list">${selected.map(newsCard).join('')}</div>`;
   }
 
@@ -400,7 +384,7 @@
         </aside>
       </div>
       ${readerReviews.strip('customer', item.id)}
-      ${siblings.length ? `<section class="related-block">${sectionHead('More projects from ' + c.short, '#/company/' + c.id, `Full ${c.portfolio.length}-project portfolio`)}<div class="project-grid">${siblings.map(card).join('')}</div></section>` : ''}
+      ${siblings.length ? `<section class="related-block">${sectionHead('More projects from ' + c.short, '#/company/' + c.id, 'Full company portfolio')}<div class="project-grid">${siblings.map(card).join('')}</div></section>` : ''}
       ${relatedNews(c.id)}`;
   }
 
@@ -411,8 +395,6 @@
 
   function companyPage(c) {
     const hasPortfolio = Array.isArray(c.portfolio) && c.portfolio.length > 0;
-    const ongoingCount = hasPortfolio ? c.portfolio.filter(p => p.phase === 'ongoing').length : 0;
-    const completedCount = hasPortfolio ? c.portfolio.filter(p => p.phase === 'completed').length : 0;
     return breadcrumb('Companies', '#/companies', c.short)
       + `<div class="profile-head">
           <span class="company-monogram m-${c.id}">${esc(c.mark)}</span>
@@ -432,15 +414,15 @@
         <div class="section-head">
           <div>
             <p class="eyebrow"><i></i>Research date · 8 December 2026</p>
-            <h2>Published Project Portfolio (${c.portfolio.length})</h2>
+            <h2>Published Project Portfolio</h2>
           </div>
-          <a class="section-link" href="#/projects">Browse all ${portfolioProjects.length} records</a>
+          <a class="section-link" href="#/projects">Browse all projects</a>
         </div>
         <div id="company-portfolio-filters">
           <div class="chips" role="group" aria-label="Portfolio status">
-            <button type="button" class="chip" data-company-phase="all" aria-pressed="${companyPortfolioPhase === 'all'}">All (${c.portfolio.length})</button>
-            <button type="button" class="chip" data-company-phase="ongoing" aria-pressed="${companyPortfolioPhase === 'ongoing'}">Ongoing / Awarded (${ongoingCount})</button>
-            <button type="button" class="chip" data-company-phase="completed" aria-pressed="${companyPortfolioPhase === 'completed'}">Completed (${completedCount})</button>
+            <button type="button" class="chip" data-company-phase="all" aria-pressed="${companyPortfolioPhase === 'all'}">All</button>
+            <button type="button" class="chip" data-company-phase="ongoing" aria-pressed="${companyPortfolioPhase === 'ongoing'}">Ongoing / Awarded</button>
+            <button type="button" class="chip" data-company-phase="completed" aria-pressed="${companyPortfolioPhase === 'completed'}">Completed</button>
           </div>
         </div>
         <div id="company-portfolio-grid">${companyPortfolioGrid(c)}</div>
@@ -460,7 +442,7 @@
         <article class="prose">
           <p class="intro">${esc(s.deck)}</p>
           <p>${esc(s.body)}</p>
-          <section><h2>${s.type === 'Plans' ? 'Forward delivery outlook' : 'What comes next'}</h2><p>${esc(s.outlook)}</p></section>
+          <section><h2>${s.type === 'Plans' ? 'Forward delivery outlook' : (s.type === 'Insights' ? 'Engineering &amp; market outlook' : 'What comes next')}</h2><p>${esc(s.outlook)}</p></section>
           ${refList(s.sources)}
         </article>
         <aside class="story-related"><div class="small-head">Linked engineering dossier</div>${card(p)}</aside>
@@ -565,7 +547,7 @@
     const hits = q
       ? searchEntries.filter(item => q.split(/\s+/).every(word => [item.title, item.sub, ...item.terms].join(' ').toLowerCase().includes(word))).slice(0, 14)
       : searchEntries.slice(0, 6);
-    $('#search-results').innerHTML = `<p class="search-summary">${q ? `${hits.length} ${hits.length === 1 ? 'match' : 'matches'} shown` : 'Featured index'}</p>`
+    $('#search-results').innerHTML = `<p class="search-summary">${q ? 'Matching results' : 'Featured index'}</p>`
       + (hits.length
         ? hits.map(item => `<a class="search-hit" href="${item.href}"><span><small>${esc(item.kind)}</small><b>${esc(item.title)}</b></span><em>${esc(item.sub)}</em></a>`).join('')
         : '<p class="no-hits">No matches found. Try searching a city, contractor, or sector.</p>');
@@ -599,7 +581,7 @@
     if (dialog.open && target.matches('.search-hit')) dialog.close();
     if (target.dataset.save) { setSaved(target.dataset.save); return; }
     const action = target.dataset.action;
-    if (action === 'scroll-content') { main.scrollIntoView({ behavior: 'smooth' }); return; }
+    if (action === 'scroll-content') { location.hash = '#/projects'; return; }
     if (action === 'search') openSearch();
     else if (action === 'close-search') dialog.close();
     else if (action === 'menu') {
