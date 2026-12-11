@@ -821,3 +821,281 @@ const portfolioProjects = companies.flatMap(c =>
     };
   })
 );
+
+const awardsProgram = {
+  kicker: 'Annual Infrastructure Honours',
+  title: 'Construction Achievement Award',
+  heroDeck: 'Recognising engineering ingenuity, collaborative project delivery, workforce wellbeing, and enduring infrastructure across landmark builds.',
+  heroImage: 'https://commons.wikimedia.org/wiki/Special:FilePath/Optus_Stadium_during_the_Pandemic.jpg?width=1600',
+  heroFallback: '/assets/laguardia.jpg',
+  bestTitle: '‘The Best of the Best’',
+  bestParagraphs: [
+    'The Construction Achievement Award is the pinnacle of recognition across major infrastructure delivery — a singular distinction celebrating the very best of the best. Each cycle honours projects that demonstrate technical excellence, innovation, and leadership while moving the industry forward.',
+    'Highlighting landmark civil, rail, tunnelling, and civic builds across global delivery partners, the award spotlights how leading construction teams solve complex physical constraints and deliver lasting public value.'
+  ],
+  bestMedia: {
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Apartments_Docklands_Melbourne.jpg?width=1200',
+    fallback: '/assets/skytree.webp',
+    badge: '2026 Featured Laureate',
+    caption: 'ECU City Campus · Delivered by Multiplex above live rail corridors'
+  },
+  benchmarksTitle: 'Setting New Benchmarks',
+  benchmarksLead: 'Beyond construction, finalist projects set benchmarks for:',
+  benchmarks: [
+    'Worker wellbeing and site safety culture',
+    'Workforce capability development',
+    'Environmentally responsible performance'
+  ],
+  benchmarksFoot: 'These qualities make awarded finalists true examples of a sustainable and progressive industry.',
+  benchmarksMedia: {
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Martin_Place_railway_station_Metro_concourse,_May_2024.png?width=1200',
+    fallback: '/assets/elizabeth-line.jpg',
+    alt: 'Underground metro station engineering and concourse delivery'
+  },
+  splitImage: 'https://commons.wikimedia.org/wiki/Special:FilePath/Lusail_Iconic_Stadium_-_2022_FIFA_WC.jpg?width=1600',
+  splitFallback: '/assets/laguardia.jpg',
+  whoCanEnter: 'Consideration is open to major civil and building contractors holding direct delivery responsibility for complex infrastructure assets. Each nominated project undergoes rigorous two-stage assessment across design innovation, execution discipline, and site stewardship.',
+  celebration: 'Each year, engineering leaders, project directors, and industry peers gather to celebrate the winner and welcome all finalists — spotlighting the teams setting new standards across major global infrastructure.',
+  honours: [
+    {
+      year: '2026',
+      status: 'Winner',
+      project: 'ECU City Campus',
+      location: 'Perth, Western Australia',
+      contractor: 'Multiplex',
+      companyId: 'multiplex',
+      projectId: null,
+      image: photoLibrary['multiplex-3'].url,
+      imageFallback: photoLibrary['multiplex-3'].fallback,
+      summary: 'Vertical inner-city university campus spanning 73,000 m² engineered directly above operational Transperth rail tunnels and the Perth Busport without disrupting commuter services.'
+    },
+    {
+      year: '2026',
+      status: 'Finalist',
+      project: 'Western Sydney International Airport',
+      location: 'Sydney, New South Wales',
+      contractor: 'CPB Contractors (Airside Civil Package)',
+      companyId: 'cpb-contractors',
+      projectId: 'cpb-contractors-8',
+      image: photoLibrary['cpb-contractors-8'].url,
+      imageFallback: photoLibrary['cpb-contractors-8'].fallback,
+      summary: 'Greenfield international aviation precinct featuring high-precision airside earthworks, runway pavements, and integrated terminal infrastructure.'
+    },
+    {
+      year: '2026',
+      status: 'Finalist',
+      project: 'Melbourne Metro Tunnel',
+      location: 'Melbourne, Victoria',
+      contractor: 'CYP D&C Joint Venture (John Holland & partners)',
+      companyId: 'john-holland',
+      projectId: null,
+      image: photoLibrary['cpb-contractors-1'].url,
+      imageFallback: photoLibrary['cpb-contractors-1'].fallback,
+      summary: 'Twin 9 km rail tunnels and five deep underground CBD stations connecting Sunbury and Cranbourne/Pakenham corridors.'
+    },
+    {
+      year: '2025',
+      status: 'Winner',
+      project: 'New Bridgewater Bridge Project',
+      location: 'Hobart, Tasmania',
+      contractor: 'McConnell Dowell',
+      companyId: null,
+      projectId: null,
+      image: photoLibrary['cpb-contractors-7'].url,
+      imageFallback: photoLibrary['cpb-contractors-7'].fallback,
+      summary: 'Major precast segmental river crossing across the Derwent River replacing an ageing lift-span bridge while protecting local estuary ecology.'
+    },
+    {
+      year: '2025',
+      status: 'Finalist',
+      project: 'Sydney Gateway Stage 1 & 3',
+      location: 'Sydney, New South Wales',
+      contractor: 'John Holland & Seymour Whyte JV',
+      companyId: 'john-holland',
+      projectId: null,
+      image: photoLibrary['cpb-contractors-8'].url,
+      imageFallback: photoLibrary['cpb-contractors-8'].fallback,
+      summary: 'High-capacity toll-free motorway and flyover network linking Sydney Airport’s Domestic and International terminals directly to WestConnex St Peters Interchange.'
+    },
+    {
+      year: '2025',
+      status: 'Finalist',
+      project: 'Pakenham Level Crossing Removal Project',
+      location: 'Pakenham, Victoria',
+      contractor: 'North Western Program Alliance (John Holland & partners)',
+      companyId: 'john-holland',
+      projectId: 'john-holland-2',
+      image: photoLibrary['john-holland-2'].url,
+      imageFallback: photoLibrary['john-holland-2'].fallback,
+      summary: 'Elevated rail viaducts removing three congested level crossings while delivering new accessible Pakenham and East Pakenham stations and community open space.'
+    },
+    {
+      year: '2025',
+      status: 'Finalist',
+      project: 'METRONET Morley–Ellenbrook Line',
+      location: 'Perth, Western Australia',
+      contractor: 'Laing O’Rourke & Public Transport Authority',
+      companyId: null,
+      projectId: null,
+      image: photoLibrary['gamuda-7'].url,
+      imageFallback: photoLibrary['gamuda-7'].fallback,
+      summary: '21 km heavy rail corridor with five new stations connecting Perth’s northeastern suburbs via Tonkin Highway median alignments.'
+    },
+    {
+      year: '2024',
+      status: 'Winner',
+      project: 'Rookwood Weir Project',
+      location: 'Fitzroy River, Queensland',
+      contractor: 'Sunwater, GHD, ACCIONA & McCosker Contracting',
+      companyId: null,
+      projectId: null,
+      image: photoLibrary['strabag-3'].url,
+      imageFallback: photoLibrary['strabag-3'].fallback,
+      summary: 'Complex river weir incorporating an automated fishlock, a world-first turtle passage design, and standout regional Indigenous workforce outcomes.'
+    },
+    {
+      year: '2024',
+      status: 'Finalist',
+      project: 'Western Sydney International Airport Bulk Earthworks',
+      location: 'Badgerys Creek, New South Wales',
+      contractor: 'CPB Contractors & ACCIONA',
+      companyId: 'cpb-contractors',
+      projectId: 'cpb-contractors-8',
+      image: photoLibrary['cpb-contractors-8'].url,
+      imageFallback: photoLibrary['cpb-contractors-8'].fallback,
+      summary: 'Over 26 million cubic metres of precision earthmoving across 1,780 hectares establishing the graded aviation platform for Sydney’s 24-hour airport.'
+    },
+    {
+      year: '2024',
+      status: 'Finalist',
+      project: 'Cairns Southern Access Corridor Stage 3 (E2G)',
+      location: 'Cairns, Queensland',
+      contractor: 'John Holland, Seymour Whyte & AECOM',
+      companyId: 'john-holland',
+      projectId: null,
+      image: photoLibrary['cpb-contractors-2'].url,
+      imageFallback: photoLibrary['cpb-contractors-2'].fallback,
+      summary: '10.5 km Bruce Highway duplication and bridge widening strengthening flood immunity and freight reliability between Edmonton and Gordonvale.'
+    },
+    {
+      year: '2023',
+      status: 'Winner',
+      project: 'M80 Ring Road Upgrade (Sydney Rd to Edgars Rd)',
+      location: 'Melbourne, Victoria',
+      contractor: 'CPB Contractors & Major Road Projects Victoria',
+      companyId: 'cpb-contractors',
+      projectId: 'cpb-contractors-1',
+      image: photoLibrary['cpb-contractors-2'].url,
+      imageFallback: photoLibrary['cpb-contractors-2'].fallback,
+      summary: 'Smart motorway lane additions, interchange widening, and continuous traffic management along one of Melbourne’s busiest freight corridors.'
+    },
+    {
+      year: '2023',
+      status: 'Finalist',
+      project: 'Parramatta Square Precinct & PHIVE',
+      location: 'Parramatta, New South Wales',
+      contractor: 'Built & Obayashi JV',
+      companyId: null,
+      projectId: null,
+      image: photoLibrary['skanska-1'].url,
+      imageFallback: photoLibrary['skanska-1'].fallback,
+      summary: 'Civic and commercial high-rise transformation pairing zero-carbon workspace towers with an intricate cantilevered timber-and-glass civic library.'
+    },
+    {
+      year: '2022',
+      status: 'Winner',
+      project: 'Sydney Metro City & Southwest – Tunnel & Station Excavation (TSE)',
+      location: 'Sydney, New South Wales',
+      contractor: 'John Holland, CPB Contractors & Ghella JV',
+      companyId: 'john-holland',
+      projectId: 'john-holland-4',
+      image: photoLibrary['john-holland-4'].url,
+      imageFallback: photoLibrary['john-holland-4'].fallback,
+      summary: 'Twin 15.5 km rail tunnels—including the first rail bores beneath Sydney Harbour—plus six deep CBD station caverns under heavy heritage constraints.'
+    },
+    {
+      year: '2022',
+      status: 'Finalist',
+      project: 'Quay Quarter Tower',
+      location: 'Sydney, New South Wales',
+      contractor: 'Multiplex',
+      companyId: 'multiplex',
+      projectId: 'multiplex-3',
+      image: photoLibrary['skanska-7'].url,
+      imageFallback: photoLibrary['skanska-7'].fallback,
+      summary: 'World-first commercial skyscraper upcycling that retained 65% of the existing 1976 AMP Centre structure while doubling usable floorplate area.'
+    },
+    {
+      year: '2021',
+      status: 'Winner',
+      project: 'Zero Cost Energy Future',
+      location: 'Adelaide & Regional South Australia',
+      contractor: 'Enerven & SA Water',
+      companyId: null,
+      projectId: null,
+      image: photoLibrary['balfour-beatty-4'].url,
+      imageFallback: photoLibrary['balfour-beatty-4'].fallback,
+      summary: '360,000+ solar panels and 34 MWh of grid-scale battery storage deployed across 33 water and wastewater treatment sites to offset utility energy demand.'
+    },
+    {
+      year: '2020',
+      status: 'Winner',
+      project: 'New Museum for WA (WA Museum Boola Bardip)',
+      location: 'Perth, Western Australia',
+      contractor: 'Multiplex',
+      companyId: 'multiplex',
+      projectId: 'multiplex-1',
+      image: photoLibrary['multiplex-1'].url,
+      imageFallback: photoLibrary['multiplex-1'].fallback,
+      summary: 'Precision integration of four heritage-listed 19th-century civic buildings with a dramatic cantilevered contemporary exhibition volume in the Perth Cultural Centre.'
+    },
+    {
+      year: '2019',
+      status: 'Winner',
+      project: 'Chith Export Facility',
+      location: 'Weipa, Far North Queensland',
+      contractor: 'McConnell Dowell Constructors',
+      companyId: null,
+      projectId: null,
+      image: photoLibrary['strabag-4'].url,
+      imageFallback: photoLibrary['strabag-4'].fallback,
+      summary: 'Remote Cape York marine export terminal, shiploader wharf, and overland conveyor executed with exemplary environmental protection and local community partnerships.'
+    },
+    {
+      year: '2018',
+      status: 'Winner',
+      project: 'Optus Stadium & Stadium Park',
+      location: 'Burswood, Perth, Western Australia',
+      contractor: 'Multiplex',
+      companyId: 'multiplex',
+      projectId: 'multiplex-7',
+      image: photoLibrary['multiplex-7'].url,
+      imageFallback: photoLibrary['multiplex-7'].fallback,
+      summary: '60,000-seat multi-purpose stadium and public riverfront precinct built over remediated former landfill with a lightweight fabric-and-steel roof truss.'
+    },
+    {
+      year: '2017',
+      status: 'Winner',
+      project: 'Melbourne Port Capacity Project – Maritime Works',
+      location: 'Port of Melbourne, Victoria',
+      contractor: 'McConnell Dowell Constructors',
+      companyId: null,
+      projectId: null,
+      image: photoLibrary['strabag-3'].url,
+      imageFallback: photoLibrary['strabag-3'].fallback,
+      summary: '700 m deepwater container berth, heavy-duty crane rails, and marine revetment expansion at Webb Dock East.'
+    },
+    {
+      year: '2016',
+      status: 'Winner',
+      project: 'Moreton Bay Rail Project',
+      location: 'Moreton Bay, Queensland',
+      contractor: 'Thiess, CPB Contractors & John Holland JV',
+      companyId: 'cpb-contractors',
+      projectId: 'cpb-contractors-6',
+      image: photoLibrary['john-holland-3'].url,
+      imageFallback: photoLibrary['john-holland-3'].fallback,
+      summary: '12.6 km dual-track electrified passenger railway and six new stations linking Petrie to Kippa-Ring across challenging coastal wetlands.'
+    }
+  ]
+};

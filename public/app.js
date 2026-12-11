@@ -23,7 +23,8 @@
     compass: '<circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"/>',
     pause: '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>',
     play: '<polygon points="7 5 19 12 7 19 7 5"/>',
-    external: '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/>'
+    external: '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/>',
+    award: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 5H4.5a1.5 1.5 0 0 0-1.5 1.5v1A3.5 3.5 0 0 0 6.5 11H7M17 5h2.5A1.5 1.5 0 0 1 21 6.5v1a3.5 3.5 0 0 1-3.5 3.5H17"/>'
   };
 
   function icon(name) {
@@ -51,6 +52,7 @@
   let homeSector = 'Spotlight Picks';
   let companyRegion = 'All regions';
   let newsType = 'All updates';
+  let awardFilter = 'All honours';
   let registerRegion = 'All regions';
   let registerCompany = 'All companies';
   let registerSector = 'All sectors';
@@ -464,6 +466,116 @@
         : empty('Your reading list is empty', 'Bookmark any engineering dossier or field dispatch to keep it handy for offline reading.', 'Explore project dossiers'));
   }
 
+  function awardsPage() {
+    const filtered = awardsProgram.honours.filter(item => {
+      if (awardFilter === 'Winners') return item.status === 'Winner';
+      if (awardFilter === 'Finalists') return item.status === 'Finalist';
+      if (awardFilter === 'Covered firms') return Boolean(item.companyId);
+      return true;
+    });
+    return `<section class="awards-hero-stage" aria-label="Construction Achievement Award Hero">
+        <img class="awards-hero-bg" src="${esc(awardsProgram.heroImage)}" data-fallback="${esc(awardsProgram.heroFallback)}" alt="${esc(awardsProgram.title)}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=this.dataset.fallback;">
+        <div class="awards-hero-scrim" aria-hidden="true"></div>
+        <div class="awards-inner">
+          <div class="awards-hero-content">
+            <p class="eyebrow awards-eyebrow"><i></i>${esc(awardsProgram.kicker)}</p>
+            <h1>${esc(awardsProgram.title)}</h1>
+            <p class="awards-hero-deck">${esc(awardsProgram.heroDeck)}</p>
+            <div class="awards-hero-actions">
+              <button type="button" class="awards-amber-btn" data-scroll-to="#awards-honours">${icon('award')}<span>Explore Winners &amp; Finalists</span></button>
+              <a class="ghost-btn" href="#/companies">Covered Contractors ${icon('arrow')}</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="awards-editorial-band" aria-label="Award Overview and Benchmarks">
+        <div class="awards-inner">
+          <h2 class="awards-section-kicker-title">${esc(awardsProgram.title)}</h2>
+          <div class="awards-feature-row">
+            <div class="awards-feature-copy">
+              <h3>${esc(awardsProgram.bestTitle)}</h3>
+              ${awardsProgram.bestParagraphs.map(p => `<p>${esc(p)}</p>`).join('')}
+            </div>
+            <div class="awards-media-frame">
+              <img src="${esc(awardsProgram.bestMedia.image)}" data-fallback="${esc(awardsProgram.bestMedia.fallback)}" alt="${esc(awardsProgram.bestMedia.caption)}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=this.dataset.fallback;">
+              <div class="awards-media-overlay">
+                <span class="awards-media-badge">${icon('award')}${esc(awardsProgram.bestMedia.badge)}</span>
+                <a class="awards-media-caption" href="#/company/multiplex">${esc(awardsProgram.bestMedia.caption)} ${icon('arrow')}</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="awards-feature-row is-reversed">
+            <div class="awards-photo-card">
+              <img src="${esc(awardsProgram.benchmarksMedia.image)}" data-fallback="${esc(awardsProgram.benchmarksMedia.fallback)}" alt="${esc(awardsProgram.benchmarksMedia.alt)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=this.dataset.fallback;">
+            </div>
+            <div class="awards-feature-copy">
+              <h3>${esc(awardsProgram.benchmarksTitle)}</h3>
+              <p>${esc(awardsProgram.benchmarksLead)}</p>
+              <ul class="awards-benchmark-list">
+                ${awardsProgram.benchmarks.map(b => `<li>${esc(b)}</li>`).join('')}
+              </ul>
+              <p>${esc(awardsProgram.benchmarksFoot)}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="awards-split-band" aria-label="Eligibility and Celebration">
+        <img class="awards-split-bg" src="${esc(awardsProgram.splitImage)}" data-fallback="${esc(awardsProgram.splitFallback)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=this.dataset.fallback;">
+        <div class="awards-split-scrim" aria-hidden="true"></div>
+        <div class="awards-inner awards-split-grid">
+          <div class="awards-split-col">
+            <h3>Who Can Enter</h3>
+            <p>${esc(awardsProgram.whoCanEnter)}</p>
+          </div>
+          <div class="awards-split-col">
+            <h3>The Celebration</h3>
+            <p>${esc(awardsProgram.celebration)}</p>
+            <div class="awards-split-cta">
+              <button type="button" class="awards-amber-btn" data-scroll-to="#awards-honours">View Honour Roll ${icon('arrow')}</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="awards-honours-band" id="awards-honours" aria-label="Winners and Finalists">
+        <div class="awards-inner">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow"><i></i>Honour Roll</p>
+              <h2>Winners &amp; Finalists</h2>
+            </div>
+            <a class="section-link" href="#/projects">Explore all projects</a>
+          </div>
+          ${chips(['All honours', 'Winners', 'Finalists', 'Covered firms'], awardFilter, 'Award honours')}
+          <div class="awards-honour-grid">
+            ${filtered.map(item => {
+              const co = item.companyId ? companyById[item.companyId] : null;
+              const proj = item.projectId ? projectById[item.projectId] : null;
+              return `<article class="award-card ${item.status === 'Winner' ? 'is-winner' : 'is-finalist'}">
+                <div class="award-visual">
+                  <img src="${esc(item.image)}" data-fallback="/${esc(item.imageFallback)}" alt="${esc(item.project)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=this.dataset.fallback;">
+                  <span class="award-ribbon ${item.status === 'Winner' ? 'winner' : 'finalist'}">${item.status === 'Winner' ? icon('award') : ''}${esc(item.year)} ${esc(item.status)}</span>
+                </div>
+                <div class="award-body">
+                  <span class="award-location">${icon('pin')}${esc(item.location)}</span>
+                  <h3>${esc(item.project)}</h3>
+                  <p class="award-contractor">${icon('building')}${esc(item.contractor)}</p>
+                  <p class="award-summary">${esc(item.summary)}</p>
+                  ${(proj || co) ? `<div class="award-links">
+                    ${proj ? `<a class="inline-link" href="#/project/${proj.id}">Project record ${icon('arrow')}</a>` : ''}
+                    ${co ? `<a class="inline-link" href="#/company/${co.id}">${esc(co.short)} profile ${icon('arrow')}</a>` : ''}
+                  </div>` : ''}
+                </div>
+              </article>`;
+            }).join('')}
+          </div>
+        </div>
+      </section>`;
+  }
+
   function about() {
     return lead('About Brickscore', 'How we evaluate megaprojects', 'Our editorial framework pairs physical engineering analysis with transparent company attribution and dated primary records.')
       + `<div class="about-grid">
@@ -490,6 +602,7 @@
     const [route, id, subject] = hash.split('/');
     const isHome = !route || route === 'main';
     document.body.classList.toggle('is-home', isHome);
+    document.body.classList.toggle('is-awards', route === 'awards');
     if (!isHome) document.body.classList.remove('past-hero');
     const heroEl = $('#hero-home');
     const shellEl = $('#app-shell');
@@ -502,6 +615,7 @@
     else if (route === 'projects') { html = projectIndex(); tab = 'projects'; title = 'Projects'; }
     else if (route === 'companies') { html = companyIndex(); tab = 'companies'; title = 'Companies'; }
     else if (route === 'news') { html = newsIndex(); tab = 'news'; title = 'News & Insights'; }
+    else if (route === 'awards') { html = awardsPage(); tab = 'awards'; title = 'Awards'; }
     else if (route === 'reviews') { html = readerReviews.hub(id, subject); tab = 'reviews'; title = 'Reviews'; }
     else if (route === 'saved') { html = readingList(); tab = 'saved'; title = 'Saved'; }
     else if (route === 'about') { html = about(); tab = 'about'; title = 'About'; }
@@ -539,7 +653,8 @@
   const searchEntries = [
     ...portfolioProjects.map(item => ({ kind: 'Project record', title: item.name, sub: `${item.companyShort} · ${item.location}`, href: '#/project/' + item.id, terms: [item.details, item.status, item.sector, item.region, item.country, item.companyName] })),
     ...companies.map(c => ({ kind: 'Company', title: c.name, sub: c.country, href: '#/company/' + c.id, terms: [c.short, c.focus, c.region] })),
-    ...stories.map(s => ({ kind: 'News & Insights', title: s.title, sub: formatDate(s.date), href: '#/story/' + s.id, terms: [s.tag, s.deck, companyById[s.company].name, companyById[s.company].short] }))
+    ...stories.map(s => ({ kind: 'News & Insights', title: s.title, sub: formatDate(s.date), href: '#/story/' + s.id, terms: [s.tag, s.deck, companyById[s.company].name, companyById[s.company].short] })),
+    { kind: 'Awards', title: awardsProgram.title, sub: awardsProgram.kicker, href: '#/awards', terms: ['Awards', 'Achievement Award', ...awardsProgram.honours.flatMap(h => [h.project, h.contractor, h.location, h.year])] }
   ];
 
   function searchResults() {
@@ -580,6 +695,11 @@
     if (target.classList.contains('skip')) { e.preventDefault(); main.focus(); return; }
     if (dialog.open && target.matches('.search-hit')) dialog.close();
     if (target.dataset.save) { setSaved(target.dataset.save); return; }
+    if (target.dataset.scrollTo) {
+      const dest = document.querySelector(target.dataset.scrollTo);
+      if (dest) dest.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
     const action = target.dataset.action;
     if (action === 'scroll-content') { location.hash = '#/projects'; return; }
     if (action === 'search') openSearch();
@@ -614,9 +734,10 @@
       $('#home-cards').innerHTML = homeCards();
       $('#home-filters').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === target)));
     }
-    if (name === 'Company regions' || name === 'News types') {
+    if (name === 'Company regions' || name === 'News types' || name === 'Award honours') {
       if (name === 'Company regions') companyRegion = value;
-      else newsType = value;
+      else if (name === 'News types') newsType = value;
+      else awardFilter = value;
       render(false);
       [...main.querySelectorAll('.chip')].find(b => b.dataset.value === value)?.focus({ preventScroll: true });
     }
