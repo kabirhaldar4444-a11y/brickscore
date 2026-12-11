@@ -232,7 +232,7 @@ export const SEED_REVIEWS: SeedReviewRow[] = [
   {
     authorId: 'seed:cust-in-1',
     kind: 'customer',
-    subject: 'clark-asia-5',
+    subject: 'clark-construction-5',
     rating: 5,
     displayName: 'Ananya Mehta · Gandhinagar, India',
     body: 'GIFT City’s underground utility tunnels and district cooling loop keep streetscapes uncluttered even as new IFSC towers come online. Monsoon drainage along the Sabarmati edge has performed reliably.',
@@ -241,7 +241,7 @@ export const SEED_REVIEWS: SeedReviewRow[] = [
   {
     authorId: 'seed:cust-in-2',
     kind: 'customer',
-    subject: 'clark-asia-4',
+    subject: 'clark-construction-4',
     rating: 5,
     displayName: 'Capt. Rajesh Nair · Kochi, India',
     body: 'Sagarmala coastal berth upgrades and dedicated rail-road hinterland spurs have cut container dwell times noticeably for export cargo moving out of southern terminals.',
@@ -250,7 +250,7 @@ export const SEED_REVIEWS: SeedReviewRow[] = [
   {
     authorId: 'seed:cust-in-3',
     kind: 'customer',
-    subject: 'clark-asia-3',
+    subject: 'clark-construction-3',
     rating: 4,
     displayName: 'Devendra Patel · Ahmedabad, India',
     body: 'Precast overpass erection on the 109 km Ahmedabad–Dholera Express Highway is progressing smoothly, though approach-road diversions near Sarkhej still slow weekday freight.',
@@ -259,7 +259,7 @@ export const SEED_REVIEWS: SeedReviewRow[] = [
   {
     authorId: 'seed:cust-in-4',
     kind: 'customer',
-    subject: 'clark-asia-1',
+    subject: 'clark-construction-1',
     rating: 4,
     displayName: 'Kavita Deshmukh · Dholera, India',
     body: 'Trunk road geometry and automated utility ducts in Dholera SIR’s activation zone set a high benchmark for greenfield industrial townships, with clear phased corridor signage.',
@@ -268,7 +268,7 @@ export const SEED_REVIEWS: SeedReviewRow[] = [
   {
     authorId: 'seed:cust-in-5',
     kind: 'customer',
-    subject: 'clark-asia-2',
+    subject: 'clark-construction-2',
     rating: 4,
     displayName: 'Srinivas Rao · Srikakulam, India',
     body: 'Public coastal-buffer consultations and early high-voltage grid corridor planning around Kovvada show methodical pre-construction sequencing ahead of main nuclear civil works.',
@@ -829,7 +829,7 @@ export const SEED_REVIEWS: SeedReviewRow[] = [
   {
     authorId: 'seed:emp-in-1',
     kind: 'employee',
-    subject: 'clark-asia',
+    subject: 'clark-construction',
     rating: 5,
     displayName: 'Siddharth Kulkarni · Mumbai, India',
     body: 'Working out of Mumbai on EPCM advisory and MoHUA-aligned urban water capacity building gives teams direct exposure to digital-twin standards and greenfield smart-city utilities.',
@@ -838,7 +838,7 @@ export const SEED_REVIEWS: SeedReviewRow[] = [
   {
     authorId: 'seed:emp-in-2',
     kind: 'employee',
-    subject: 'clark-asia',
+    subject: 'clark-construction',
     rating: 5,
     displayName: 'Meera Krishnan · Gandhinagar, India',
     body: 'GIFT City district-cooling coordination and Dholera trunk-utility engineering bring rigorous US/global zero-incident safety governance into Indian smart-city delivery.',
@@ -847,7 +847,7 @@ export const SEED_REVIEWS: SeedReviewRow[] = [
   {
     authorId: 'seed:emp-in-3',
     kind: 'employee',
-    subject: 'clark-asia',
+    subject: 'clark-construction',
     rating: 4,
     displayName: 'Rohan Chatterjee · Ahmedabad, India',
     body: 'Precast overpass sequencing and smart highway telemetry on the Ahmedabad–Dholera Express Highway move at high velocity with strong specialist subcontractor alignment.',
@@ -856,7 +856,7 @@ export const SEED_REVIEWS: SeedReviewRow[] = [
   {
     authorId: 'seed:emp-in-4',
     kind: 'employee',
-    subject: 'clark-asia',
+    subject: 'clark-construction',
     rating: 4,
     displayName: 'Priyanka Iyer · Visakhapatnam, India',
     body: 'Pre-construction licensing, coastal infrastructure planning, and high-voltage grid studies for Kovvada and Sagarmala packages offer deep technical mentorship.',
@@ -865,7 +865,7 @@ export const SEED_REVIEWS: SeedReviewRow[] = [
   {
     authorId: 'seed:emp-in-5',
     kind: 'employee',
-    subject: 'clark-asia',
+    subject: 'clark-construction',
     rating: 4,
     displayName: 'Arvind Subramanian · Chennai, India',
     body: 'Cross-functional EPCM reviews across port-rail connectivity and industrial corridors are well structured, though multi-agency statutory approvals require steady coordination.',

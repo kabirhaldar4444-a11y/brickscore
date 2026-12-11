@@ -12,8 +12,8 @@ const sources = {
   gamudaSite: ['Gamuda Berhad · Official Infrastructure & Rail Portfolio', 'https://gamuda.com/'],
   wohHupPortfolio: ['Woh Hup · Official Project Portfolio', 'https://www.wohhup.com/projects/'],
   gammonSite: ['Gammon Construction · Official Portfolio & Public Filings', 'https://www.gammonconstruction.com/'],
-  clarkAsiaSite: ['Clark Asia · Official Project Portfolio', 'https://www.clark-asia.com/our-work/projects'],
-  clarkIndiaPartnerships: ['Clark Asia · MoHUA MoU & India Partnerships Document Center', 'https://www.clark-asia.com/about/india-partnerships']
+  clarkConstructionSite: ['Clark Construction · Official Project Portfolio', 'https://www.clark-asia.com/our-work/projects'],
+  clarkIndiaPartnerships: ['Clark Construction · MoHUA MoU & India Partnerships Document Center', 'https://www.clark-asia.com/about/india-partnerships']
 };
 
 const companies = [
@@ -321,19 +321,19 @@ const companies = [
     ]
   },
   {
-    id: 'clark-asia',
-    name: 'Clark Asia',
-    short: 'Clark Asia',
+    id: 'clark-construction',
+    name: 'Clark Construction',
+    short: 'Clark Construction',
     country: 'India',
     flag: '🇮🇳',
     region: 'Asia',
-    mark: 'CA',
+    mark: 'CC',
     website: 'https://www.clark-asia.com/our-work/projects',
     international: true,
     focus: 'Smart cities, strategic energy, industrial corridors, and civic infrastructure',
     bio: 'Regional Asia and India partnership platform of Clark Construction Group delivering EPCM, project management consultancy, technology licensing, and strategic infrastructure coordination from its Mumbai office.',
     role: 'Coordinates strategic subcontracting, MoHUA-aligned urban capacity building, smart-city utilities, clean energy, and landmark civic infrastructure across India and Asia.',
-    sources: ['clarkAsiaSite'],
+    sources: ['clarkConstructionSite'],
     portfolio: [
       { name: 'Dholera Smart City Greenfield Project', location: 'Dholera, Gujarat, India', details: '920 sq. km greenfield industrial smart city with smart utility channels and automated grids', status: 'Ongoing', phase: 'ongoing', sector: 'Infrastructure', photo: 'dholera' },
       { name: 'Kovvada Nuclear Power Plant', location: 'Andhra Pradesh, India', details: 'Six-unit AP1000 pressurized water reactor energy complex and high-voltage grid integration', status: 'Pre-construction', phase: 'ongoing', sector: 'Energy', photo: 'kovvada' },
@@ -347,29 +347,29 @@ const companies = [
 const stories = [
   {
     id: 'clark-mohua-amrut-2026',
-    company: 'clark-asia',
-    project: 'clark-asia-1',
+    company: 'clark-construction',
+    project: 'clark-construction-1',
     date: '2026-12-08',
     tag: 'MoHUA Partnership',
     type: 'News',
-    title: 'Clark & MoHUA partner on AMRUT 2.0 water security and urban delivery',
+    title: 'Clark Construction & MoHUA partner on AMRUT 2.0 water security and urban delivery',
     deck: 'Formal MoU aligns international BIM/digital-twin engineering and modular delivery with India’s AMRUT 2.0 water supply and wastewater reuse mission.',
     body: 'Under a formal Memorandum of Understanding with India’s Ministry of Housing and Urban Affairs (MoHUA), Clark Construction provides capability building, lifecycle asset planning, and zero-incident safety governance to modernize urban water networks, expand wastewater treatment and reuse plants, and advance circular water security across Indian cities.',
-    outlook: 'Inspect the signed MoU and institutional records in the Document Center at clark-asia.com/about/india-partnerships. For official MoHUA verification and inquiries, call 011-23783001.',
-    sources: ['clarkIndiaPartnerships', 'clarkAsiaSite']
+    outlook: 'Inspect the signed MoU and institutional records in the official India Partnerships Document Center. For official MoHUA verification and inquiries, call 011-23783001.',
+    sources: ['clarkIndiaPartnerships', 'clarkConstructionSite']
   },
   {
     id: 'clark-gujarat-corridors-2026',
-    company: 'clark-asia',
-    project: 'clark-asia-5',
+    company: 'clark-construction',
+    project: 'clark-construction-5',
     date: '2026-12-06',
     tag: 'Smart Utilities',
     type: 'Insights',
     title: 'Inside GIFT City & Dholera’s subsurface utility-tunnel engineering model',
     deck: 'Integrated district cooling, automated waste collection, and expressway links set a repeatable blueprint for greenfield Indian industrial corridors.',
-    body: 'Across Gandhinagar’s GIFT City and the 920 sq. km Dholera Smart City greenfield site, Clark Asia coordinates EPCM and technology-licensing workflows that bundle power, chilled-water, and fibre corridors inside walkable utility tunnels alongside the 109 km Ahmedabad–Dholera Express Highway.',
+    body: 'Across Gandhinagar’s GIFT City and the 920 sq. km Dholera Smart City greenfield site, Clark Construction coordinates EPCM and technology-licensing workflows that bundle power, chilled-water, and fibre corridors inside walkable utility tunnels alongside the 109 km Ahmedabad–Dholera Express Highway.',
     outlook: 'Pre-construction grid planning at Kovvada and coastal port-rail links under the Sagarmala Maritime Network extend this multi-corridor coordination through 2027.',
-    sources: ['clarkAsiaSite', 'clarkIndiaPartnerships']
+    sources: ['clarkConstructionSite', 'clarkIndiaPartnerships']
   },
   {
     id: 'multiplex-nextdc-scale-2026',
@@ -794,11 +794,11 @@ const photoLibrary = {
   'gammon-7': { url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sogo_Hong_Kong,_Causeway_Bay_(Hong_Kong).jpg?width=800', credit: 'https://commons.wikimedia.org/wiki/File:Sogo_Hong_Kong,_Causeway_Bay_(Hong_Kong).jpg', fallback: 'assets/skytree.webp', label: 'Causeway Bay, Hong Kong' },
   'gammon-8': { url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Hong_Kong_International_Airport.jpg?width=800', credit: 'https://commons.wikimedia.org/wiki/File:Hong_Kong_International_Airport.jpg', fallback: 'assets/laguardia.jpg', label: 'Hong Kong International Airport' },
 
-  'clark-asia-1': { url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Utility_Tunnel_GIFT_City.jpg?width=800', credit: 'https://commons.wikimedia.org/wiki/File:Utility_Tunnel_GIFT_City.jpg', fallback: 'assets/brenner.webp', label: 'Smart City Utility Tunnel Infrastructure, Gujarat' },
-  'clark-asia-2': { url: 'https://commons.wikimedia.org/wiki/Special:FilePath/The_Kudankulam_Nuclear_Power_Plant_(KKNPP).jpg?width=800', credit: 'https://commons.wikimedia.org/wiki/File:The_Kudankulam_Nuclear_Power_Plant_(KKNPP).jpg', fallback: 'assets/fehmarn.webp', label: 'Indian Nuclear Power Infrastructure' },
-  'clark-asia-3': { url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Delhi%E2%80%93Meerut_Expressway.jpg?width=800', credit: 'https://commons.wikimedia.org/wiki/File:Delhi%E2%80%93Meerut_Expressway.jpg', fallback: 'assets/atal.webp', label: 'Multi-Lane Expressway Corridor, India' },
-  'clark-asia-4': { url: 'assets/sagarmala.jpg', credit: 'https://www.clark-asia.com/our-work/projects', fallback: 'assets/fehmarn.webp', label: 'Sagarmala Project Maritime Network, Coastal India' },
-  'clark-asia-5': { url: 'assets/gift-city.jpg', credit: 'https://www.clark-asia.com/our-work/projects', fallback: 'assets/skytree.webp', label: 'GIFT City (Gujarat International Finance Tec-City), Gandhinagar' }
+  'clark-construction-1': { url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Utility_Tunnel_GIFT_City.jpg?width=800', credit: 'https://commons.wikimedia.org/wiki/File:Utility_Tunnel_GIFT_City.jpg', fallback: 'assets/brenner.webp', label: 'Smart City Utility Tunnel Infrastructure, Gujarat' },
+  'clark-construction-2': { url: 'https://commons.wikimedia.org/wiki/Special:FilePath/The_Kudankulam_Nuclear_Power_Plant_(KKNPP).jpg?width=800', credit: 'https://commons.wikimedia.org/wiki/File:The_Kudankulam_Nuclear_Power_Plant_(KKNPP).jpg', fallback: 'assets/fehmarn.webp', label: 'Indian Nuclear Power Infrastructure' },
+  'clark-construction-3': { url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Delhi%E2%80%93Meerut_Expressway.jpg?width=800', credit: 'https://commons.wikimedia.org/wiki/File:Delhi%E2%80%93Meerut_Expressway.jpg', fallback: 'assets/atal.webp', label: 'Multi-Lane Expressway Corridor, India' },
+  'clark-construction-4': { url: 'assets/sagarmala.jpg', credit: 'https://www.clark-asia.com/our-work/projects', fallback: 'assets/fehmarn.webp', label: 'Sagarmala Project Maritime Network, Coastal India' },
+  'clark-construction-5': { url: 'assets/gift-city.jpg', credit: 'https://www.clark-asia.com/our-work/projects', fallback: 'assets/skytree.webp', label: 'GIFT City (Gujarat International Finance Tec-City), Gandhinagar' }
 };
 
 const portfolioProjects = companies.flatMap(c =>

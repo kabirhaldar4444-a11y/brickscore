@@ -16,7 +16,7 @@ const companyProjectCounts: Record<string, number> = {
   gamuda: 8,
   'woh-hup': 8,
   gammon: 8,
-  'clark-asia': 5,
+  'clark-construction': 5,
 };
 const companyIds = Object.keys(companyProjectCounts);
 const projectIds = companyIds.flatMap(id =>

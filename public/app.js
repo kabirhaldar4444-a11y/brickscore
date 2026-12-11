@@ -181,8 +181,8 @@
     return match.map(card).join('');
   }
 
-  function clarkAsiaCards() {
-    return ['clark-asia-1', 'clark-asia-2', 'clark-asia-3']
+  function clarkConstructionCards() {
+    return ['clark-construction-1', 'clark-construction-2', 'clark-construction-3']
       .map(id => projectById[id])
       .filter(Boolean)
       .map(card)
@@ -196,12 +196,12 @@
         <div class="project-grid" id="home-cards">${homeCards()}</div>
       </section>
 
-      <section class="home-reviews" aria-label="Clark Asia Featured Projects">
+      <section class="home-reviews" aria-label="Clark Construction Featured Projects">
         <div class="section-head">
-          <h2>Clark Asia · Featured Projects</h2>
-          <a class="section-link" href="https://www.clark-asia.com/our-work/projects" target="_blank" rel="noopener noreferrer">clark-asia.com/our-work/projects ↗</a>
+          <h2>Clark Construction · Featured Projects</h2>
+          <a class="section-link" href="#/company/clark-construction">View Clark Construction portfolio</a>
         </div>
-        <div class="project-grid" id="clark-asia-cards">${clarkAsiaCards()}</div>
+        <div class="project-grid" id="clark-construction-cards">${clarkConstructionCards()}</div>
       </section>
 
       <section class="home-news">
@@ -599,7 +599,10 @@
 
   function render(move = true) {
     const hash = location.hash.replace(/^#\/?/, '');
-    const [route, id, subject] = hash.split('/');
+    const [route, rawId, rawSubject] = hash.split('/');
+    const normClark = v => (v && v.startsWith('clark-asia') ? v.replace(/^clark-asia/, 'clark-construction') : v);
+    const id = normClark(rawId);
+    const subject = normClark(rawSubject);
     const isHome = !route || route === 'main';
     document.body.classList.toggle('is-home', isHome);
     document.body.classList.toggle('is-awards', route === 'awards');
@@ -720,7 +723,8 @@
     }
     if (target.dataset.companyPhase) {
       companyPortfolioPhase = target.dataset.companyPhase;
-      const cid = location.hash.replace(/^#\/company\//, '');
+      const rawCid = location.hash.replace(/^#\/company\//, '');
+      const cid = rawCid === 'clark-asia' ? 'clark-construction' : rawCid;
       const company = companyById[cid];
       if (company && $('#company-portfolio-grid')) {
         $('#company-portfolio-grid').innerHTML = companyPortfolioGrid(company);

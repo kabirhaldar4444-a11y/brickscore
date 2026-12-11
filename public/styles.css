@@ -1137,7 +1137,7 @@ h1 {
   border-radius: 11px;
 }
 .m-vinci, .m-bechtel, .m-strabag, .m-trojan, .m-gammon { background: #F6E6DF; color: #963919; }
-.m-obayashi, .m-webuild, .m-balfour-beatty, .m-haif, .m-gamuda, .m-clark-asia { background: #DFECE7; color: #1E5448; }
+.m-obayashi, .m-webuild, .m-balfour-beatty, .m-haif, .m-gamuda, .m-clark-construction { background: #DFECE7; color: #1E5448; }
 .m-multiplex, .m-cpb-contractors, .m-john-holland, .m-hbk, .m-woh-hup { background: #E4EAF2; color: #1E3E62; }
 .company-tile-body { flex: 1; min-width: 0; }
 .company-tile b, .company-tile small { display: block; }
